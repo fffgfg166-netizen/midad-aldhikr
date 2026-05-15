@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مِداد الذِّكر | الموسوعة الإسلامية الشاملة</title>
+    <!-- تضمين خطوط جوجل الحديثة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- تضمين مكتبة Tailwind CSS للتصميم العصري -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            950: '#0B2F25',
+                            900: '#0F4C3A',
+                            800: '#14634D',
+                            700: '#1A7A60',
+                        },
+                        gold: {
+                            500: '#D4AF37',
+                            600: '#AA8B2C',
+                        },
+                        ivory: '#FDFBF7'
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        quran: ['Amiri', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #FDFBF7; }
+        .quran-text { font-family: 'Amiri', serif; }
+    </style>
+</head>
+<body class="text-slate-800 transition-colors duration-300">
+
+    <!-- الهيدر والnav -->
+    <header class="bg-emerald-900 text-white shadow-xl sticky top-0 z-50 border-b-2 border-gold-500">
+        <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            
+            <!-- جزء الصورة والعنوان -->
+            <div class="flex items-center gap-3">
+                <img src="mrhesham.jpeg" alt="mrhesham" class="h-12 w-12 rounded-full object-cover border-2 border-gold-500 shadow-lg">
+                <div class="text-right">
+                    <h1 class="text-3xl font-bold font-quran tracking-wide text-gold-500">مِداد الذِّكر</h1>
+                    <p class="text-xs text-emerald-200 mt-1">بوابتك للتاريخ الإسلامي والقرآن الكريم</p>
+                </div>
+            </div>
+            
+            <nav class="flex gap-2">
+                <button onclick="switchTab('quran')" id="btn-quran" class="px-6 py-2 rounded-full bg-gold-500 text-emerald-950 font-bold shadow transition-all">القرآن الكريم</button>
+                <button onclick="switchTab('history')" id="btn-history" class="px-6 py-2 rounded-full bg-emerald-800 text-emerald-100 hover:bg-emerald-700 font-bold transition-all hover:scale-105 active:scale-100">التاريخ الإسلامي</button>
+                <a href="https://wa.me/201067579526" target="_blank" class="px-6 py-2 rounded-full bg-emerald-700 text-emerald-100 font-bold shadow transition-all hover:bg-emerald-600 hover:scale-105 active:scale-100">المطور AHMED WAEL</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- محتوى شق القرآن الكريم -->
+    <main id="quran-section" class="container mx-auto px-4 py-8">
+        <!-- كارت الترحيب والدعاء -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100 mb-8 text-center hover:shadow-xl transition-shadow duration-300">
+            <h2 class="text-2xl font-bold text-emerald-900 mb-2">المصحف الإلكتروني المتكامل</h2>
+            <p class="text-slate-600 max-w-xl mx-auto text-sm mb-6">تصفح الـ 114 سورة كاملة، مع إمكانية الاستماع الصوتي والتفسير الميسر لكل آية.</p>
+
+            <!-- ========================================= -->
+            <!-- تم إضافة قسم الدعاء للعم هنا -->
+            <div class="bg-emerald-50 border border-emerald-200 p-5 rounded-xl text-right max-w-2xl mx-auto shadow-inner relative overflow-hidden group">
+                <!-- أيقونة زخرفية خفيفة في الخلفية -->
+                <span class="absolute -left-4 -bottom-6 text-7xl text-emerald-100 transform rotate-12 opacity-50 transition-transform group-hover:rotate-0">🤲</span>
+                
+                <h4 class="font-bold text-emerald-900 mb-2 relative z-10 flex items-center gap-2">
+                    <span class="text-gold-600 transition-transform group-hover:scale-125">✦</span>
+                    دعاء لعمي الغالي
+                </h4>
+                <p class="text-emerald-800 text-sm leading-relaxed font-medium relative z-10 antialiased Amiri transition-colors group-hover:text-emerald-950">
+                    "اللهم اغفر لعمي وارحمه، وعافه واعف عنه، وأكرم نزله، ووسع مدخله، واغسله بالماء والثلج والبرد، ونقه من الخطايا كما ينقى الثوب الأبيض من الدنس. اللهم جازه بالحسنات إحساناً، وبالسيئات عفواً وغفراناً، واجعل قبره روضة من رياض الجنة، واجمعه مع النبيين والصديقين والشهداء والصالحين في الفردوس الأعلى."
+                </p>
+            </div>
+            <!-- ========================================= -->
+
+        </div>
+
+        <!-- شبكة عرض السور (سيتم ملؤها عبر الجافاسكريبت) -->
+        <div id="surahs-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            <div class="text-center py-12 col-span-full text-emerald-900 animate-pulse">جاري تحميل سور القرآن الكريم...</div>
+        </div>
+
+        <!-- مودال (نافذة منبثقة) لعرض السورة عند الضغط عليها -->
+        <div id="surah-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50 backdrop-blur-sm transition-opacity duration-300">
+            <div class="bg-ivory w-full max-w-4xl h-[85vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-gold-500 scale-90 transition-transform duration-300">
+                <div class="bg-emerald-900 p-4 text-white flex justify-between items-center">
+                    <h3 id="modal-title" class="text-2xl font-quran text-gold-500 font-bold">اسم السورة</h3>
+                    <button onclick="closeSurahModal()" class="text-white hover:text-gold-500 text-2xl font-bold transition-colors">&times;</button>
+                </div>
+                <div class="p-4 bg-emerald-50 border-b border-emerald-100 flex flex-col sm:flex-row justify-between items-center gap-3">
+                    <audio id="audio-player" controls class="w-full sm:w-2/3 h-10 rounded shadow"></audio>
+                    <span id="modal-info" class="text-sm font-medium text-emerald-900 bg-white px-3 py-1 rounded-full shadow-sm hover:scale-105 transition-transform"></span>
+                </div>
+                <div id="modal-content" class="p-8 overflow-y-auto flex-1 leading-loose text-center quran-text text-2xl space-y-4 text-emerald-950 select-none">
+                    <!-- الآيات تظهر هنا -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- محتوى شق التاريخ الإسلامي -->
+    <main id="history-section" class="container mx-auto px-4 py-8 hidden">
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100 mb-8 text-center hover:shadow-xl transition-shadow duration-300">
+            <h2 class="text-2xl font-bold text-emerald-900 mb-2">موسوعة الحقب التاريخية</h2>
+            <p class="text-slate-600 max-w-2xl mx-auto text-sm">استكشف العصور الإسلامية المتعاقبة من خلال مقارنة موضوعية بين كتابات المسلمين ورؤية المستشرقين الغربيين.</p>
+        </div>
+
+        <!-- القائمة الجانبية والمحتوى للتاريخ -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <!-- قائمة العصور -->
+            <div class="lg:col-span-1 flex flex-col gap-2" id="eras-menu">
+                <!-- الأزرار مدمجة بالأسفل ويتم تفعيلها بالجافاسكريبت -->
+            </div>
+            <!-- تفاصيل العصر المختار -->
+            <div class="lg:col-span-3 bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-emerald-100 group transition-all duration-300 hover:shadow-2xl">
+                <h3 id="era-title" class="text-3xl font-bold text-emerald-900 mb-4 border-b pb-2 border-gold-500 font-quran transition-colors group-hover:border-gold-600"></h3>
+                <p id="era-desc" class="text-slate-600 mb-6 leading-relaxed bg-emerald-50/50 p-4 rounded-xl text-sm transition-colors group-hover:bg-emerald-100/50"></p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-emerald-50/30 p-5 rounded-xl border-r-4 border-emerald-700 transition-all hover:scale-105">
+                        <h4 class="font-bold text-lg text-emerald-800 mb-3 flex items-center gap-2">
+                            <span class="transition-transform group-hover:rotate-12">📖</span> مصادر ومؤرخو المسلمين
+                        </h4>
+                        <p id="era-muslims" class="text-slate-700 text-sm leading-relaxed whitespace-pre-line Amiri"></p>
+                    </div>
+                    <div class="bg-amber-50/30 p-5 rounded-xl border-r-4 border-gold-500 transition-all hover:scale-105">
+                        <h4 class="font-bold text-lg text-gold-600 mb-3 flex items-center gap-2">
+                            <span class="transition-transform group-hover:rotate-12">🌍</span> نظرة المستشرقين والغرب
+                        </h4>
+                        <p id="era-orientalists" class="text-slate-700 text-sm leading-relaxed whitespace-pre-line Amiri"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-emerald-950 text-emerald-200 py-6 mt-12 border-t border-emerald-900 text-center text-sm">
+        <p>© 2026 مِداد الذِّكر. جميع الحقوق محفوظة.</p>
+        <p class="mt-2 text-xs">تطوير: 
+            <a href="https://wa.me/201067579526" target="_blank" class="text-gold-500 hover:text-gold-600 transition-colors">
+                AHMED WAEL SAAD
+            </a>
+        </p>
+    </footer>
+
+    <!-- كود الجافاسكريبت التشغيلي والداتا -->
+    <script>
+        // 1. تبديل الأقسام الرئيسية (قرآن / تاريخ)
+        function switchTab(tab) {
+            const qSec = document.getElementById('quran-section');
+            const hSec = document.getElementById('history-section');
+            const btnQ = document.getElementById('btn-quran');
+            const btnH = document.getElementById('btn-history');
+
+            if(tab === 'quran') {
+                qSec.classList.remove('hidden');
+                hSec.classList.add('hidden');
+                btnQ.className = "px-6 py-2 rounded-full bg-gold-500 text-emerald-950 font-bold shadow transition-all scale-105";
+                btnH.className = "px-6 py-2 rounded-full bg-emerald-800 text-emerald-100 hover:bg-emerald-700 font-bold transition-all";
+            } else {
+                hSec.classList.remove('hidden');
+                qSec.classList.add('hidden');
+                btnH.className = "px-6 py-2 rounded-full bg-gold-500 text-emerald-950 font-bold shadow transition-all scale-105";
+                btnQ.className = "px-6 py-2 rounded-full bg-emerald-800 text-emerald-100 hover:bg-emerald-700 font-bold transition-all";
+                if(!historyLoaded) loadHistory();
+            }
+        }
+
+        // 2. شق القرآن الكريم: جلب البيانات من الـ API
+        let allSurahs = [];
+        async function fetchSurahs() {
+            try {
+                const res = await fetch('https://api.alquran.cloud/v1/surah');
+                const data = await res.json();
+                allSurahs = data.data;
+                renderSurahs();
+            } catch (error) {
+                document.getElementById('surahs-container').innerHTML = `<div class="text-red-600 text-center col-span-full">عذراً، حدث خطأ أثناء تحميل السور. تأكد من اتصالك بالإنترنت.</div>`;
+            }
+        }
+
+        function renderSurahs() {
+            const container = document.getElementById('surahs-container');
+            container.innerHTML = '';
+            allSurahs.forEach(surah => {
+                const card = document.createElement('div');
+                card.className = "bg-white p-5 rounded-xl border border-emerald-100 shadow-sm hover:shadow-xl hover:border-gold-500 cursor-pointer transition-all duration-300 flex justify-between items-center group hover:scale-105 active:scale-95";
+                card.onclick = () => openSurah(surah.number, surah.name, surah.revelationType, surah.numberOfAyahs);
+                card.innerHTML = `
+                    <div class="flex-1">
+                        <span class="text-xs font-bold text-gold-600 bg-gold-50 px-2 py-1 rounded transition-colors group-hover:bg-gold-100">${surah.number}</span>
+                        <h3 class="text-lg font-bold text-emerald-900 group-hover:text-emerald-700 transition-colors mt-2 Amiri">${surah.name}</h3>
+                        <p class="text-xs text-slate-400 mt-1 transition-colors group-hover:text-slate-500">${surah.revelationType === 'Meccan' ? 'مكية' : 'مدنية'} • ${surah.numberOfAyahs} آية</p>
+                    </div>
+                    <div class="text-2xl text-emerald-200 group-hover:text-gold-500 transition-colors transform group-hover:rotate-12">📖</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        async function openSurah(id, name, type, ayahs) {
+            const modal = document.getElementById('surah-modal');
+            const content = document.getElementById('modal-content');
+            const modalWindow = modal.querySelector('div');
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                modal.classList.add('opacity-100');
+                modalWindow.classList.remove('scale-90');
+                modalWindow.classList.add('scale-100');
+            }, 10);
+            
+            document.getElementById('modal-title').innerText = name;
+            document.getElementById('modal-info').innerText = `${type === 'Meccan' ? 'مكية' : 'مدنية'} | ${ayahs} آية`;
+            content.innerHTML = '<div class="animate-pulse">جاري تحميل الآيات...</div>';
+            
+            // إعداد المشغل الصوتي (الشيخ مشاري العفاسي كمثال)
+            const audio = document.getElementById('audio-player');
+            audio.src = `https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${id}.mp3`;
+            audio.load();
+
+            try {
+                const res = await fetch(`https://api.alquran.cloud/v1/surah/${id}`);
+                const data = await res.json();
+                let surahText = '';
+                
+                // إزالة البسملة من بداية السور عدا الفاتحة والتوبة لضبط العرض التجميلي
+                data.data.ayahs.forEach((ayah, index) => {
+                    let text = ayah.text;
+                    if(id !== 1 && id !== 9 && index === 0) {
+                        text = text.replace("بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ", "");
+                    }
+                    surahText += `<span class="hover:text-emerald-700 transition-colors">${text}</span> <span class="text-gold-600 font-sans text-lg mx-1 font-bold transition-colors hover:text-gold-700">﴿${ayah.numberInSurah}﴾</span> `;
+                });
+
+                content.innerHTML = id !== 9 && id !== 1 ? `<div class="text-gold-600 mb-4 block text-3xl transition-colors hover:text-gold-700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>` + surahText : surahText;
+            } catch (error) {
+                content.innerHTML = '<div class="text-red-600">خطأ في تحميل نص السورة. حاول مرة أخرى.</div>';
+            }
+        }
+
+        function closeSurahModal() {
+            const modal = document.getElementById('surah-modal');
+            const modalWindow = modal.querySelector('div');
+            const audio = document.getElementById('audio-player');
+            
+            audio.pause();
+            modal.classList.remove('opacity-100');
+            modalWindow.classList.remove('scale-100');
+            modalWindow.classList.add('scale-90');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        // 3. شق التاريخ الإسلامي: الداتا والتحكم
+        const historyData = [
+            // (تظل بيانات الداتا كما هي دون تغيير)
+            {
+                title: "عصر الخلفاء الراشدين",
+                desc: "الفترة الممتدة من بعد وفاة النبي ﷺ وحكّم فيها الخلفاء الأربعة أبو بكر، عمر، عثمان، وعلي رضي عنهم، وتميزت بالشورى والعدل المطلق والفتوحات التأسيسية.",
+                muslims: "تجمع المصادر كـ (تاريخ الطبري) و(البداية والنهاية) لابن كثير على أنها الحقبة النموذجية لتطبيق قيم الإسلام السياسية والاجتماعية. تُبرز الروايات الزهد، التضحية، وسرعة انتشار الدين بفضل الأخلاق والعبقرية العسكرية والإدارية (مثل تدوين الدواوين في عهد عمر).",
+                orientalists: "ينظر مستشرقون مثل (ويلهوزن) و(مير) إليها كفترة انتقال حرجة من القبلية إلى الدولة. يركزون بشكل مكثف على الصراعات السياسية والفتنة الكبرى، ومقتل عثمان وعلي، محللين ذلك من منظور اقتصادي واجتماعي ناتج عن التوسع السريع، بدلاً من الدوافع الدينية المحضة."
+            },
+            {
+                title: "الدولة الأموية",
+                desc: "أولى السلالات الحاكمة في الإسلام (41 هـ - 132 هـ)، اتخذت من دمشق عاصمة لها، وشهدت أكبر حركة توسع جغرافي في تاريخ الإسلام مع الاهتمام بالعمارة.",
+                muslims: "تراها المصادر حقبة الفتوحات العظمى (فتح الأندلس وبلاد ما وراء النهر)، وتأسيس البنية الإمبراطورية كتعريب الدواوين وسك العملة الإسلامية، مع نقد لبعض الممارسات الوراثية وتفضيل العنصر العربي في بعض الفترات.",
+                orientalists: "يركز المستشرقون (مثل برونو وبلايتس) على إبراز الأمويين كـ 'ملوك علمانيين' أسسوا دولة عربية قومية أكثر منها إسلامية. ينبهرون بالعمائر كالمسجد الأموي وقبة الصخرة ويرون في معاوية بن أبي سفيان نموذجاً للسياسي البراغماتي العبقري."
+            },
+            {
+                title: "الدولة العباسية",
+                desc: "العصر الذهبي للعلوم والثقافة الإسلامية (132 هـ - 656 هـ)، وعاصمتها بغداد التي أصبحت مركزاً حضارياً للعالم كله حتى سقوطها على يد المغول.",
+                muslims: "يحتفي المؤرخون المسلمون بالازدهار العلمي الفقهي والكوني (بيت الحكمة)، وظهور المذاهب الأربعة، والتصدي لحركات الزندقة، مع رصد التراجع السياسي اللاحق بنفوذ الأعاجم وسقوط بغداد المأساوي.",
+                orientalists: "تثير هذه الفترة شغف المستشرقين بشكل واسع (مثل هاملتون جيب). يركزون على حركة الترجمة الضخمة للفلسفة اليونانية، ويرون أن العباسيّين صبغوا الدولة بالطابع الفارسي الإداري، ويدرسون الصراع بين العقل والنقل (كالمعتزلة والحنابلة)."
+            },
+            {
+                title: "الدولة الفاطمية",
+                desc: "دولة قامت في شمال إفريقيا ثم توسعت إلى مصر والشام (297 هـ - 567 هـ)، متخذة من القاهرة عاصمة لها، ومؤسسة للجامع الأزهر لنشر المذهب الشيعي الإسماعيلي.",
+                muslims: "ينظر إليها السواد الأعظم من المؤرخين السُنّة (كالمقريزي وابن خلدون) بنوع من الحذر العقدي، لكنهم يقرون بالثراء الثقافي، والتنظيم الإداري الفذ، وتأسيس القاهرة والأزهر كمنارات علمية، وتحسن الأحوال المعيشية في فترات صعودها.",
+                orientalists: "يهتم بها المستشرقون لدراسة الفلسفة الإسماعيلية المعقدة والتنظيم السري للدعوة. يبحث مستشرقون مثل (برنارد لويس) في بنية الاقتصاد الفاطمي وعلاقاتهم التجارية مع الغرب وعمارتهم الفريدة."
+            },
+            {
+                title: "الدولة الزنكية والآيوبية",
+                desc: "حقبة قيام الجبهة الإسلامية الموحدة ضد الحملات الصليبية، برز فيها عماد الدين ونور الدين زنكي، ثم توجت بتأسيس صلاح الدين الأيوبي لدولته واستعادة القدس.",
+                muslims: "تعد من الصفحات المضيئة في كتب التاريخ الإسلامي (ككتابات ابن الأثير)؛ حيث يُصوّر القادة كأبطال ومجاهدين زاهدين أعادوا للأمة هيبتها ووحدتها العقائدية والسياسية.",
+                orientalists: "تحظى شخصية صلاح الدين باحترام استثنائي بين المستشرقين والمؤرخين الغربيين (مثل ستيفن رونسيمان)، حيث يُشاد بفروسيته، ونبله، وتسامحه مع الأسرى الصليبيين مقارنة بالوحشية الصليبية عند دخول القدس."
+            },
+            {
+                title: "دولة المماليك",
+                desc: "حكام عسكريون حكموا مصر والشام بعد الأيوبيين، ونجحوا في صد أكبر خطرين واجهوا الأمة الإسلامية: التتار (المغول) في عين جالوت، وتصفية الوجود الصليبي.",
+                muslims: "تُثمن المصادر (كابن إياس) دورهم المصيري كدروع لحماية بيضة الإسلام، وتأسيس نظام رعاية دينية واجتماعية وعمران مملوكي باهر في القاهرة، رغم النقد الموجه لصراعاتهم الداخلية على السلطة.",
+                orientalists: "يدرس الغرب نظام المماليك كأحد أغرب الأنظمة السياسية والعسكرية نجاحاً في التاريخ (حكم العبيد المحررين). يركزون على التحولات الاقتصادية، وتجارة التوابل، وطبيعة الفروسية المملوكية الحازمة."
+            },
+            {
+                title: "الدولة العثمانية",
+                desc: "إمبراطورية إسلامية كبرى دامت لقرون (699 هـ - 1342 هـ)، نقلت مركز الخلافة إلى إسطنبول وفتحت القسطنطينية وتوسعت عميقاً في قلب أوروبا.",
+                muslims: "يرى المؤرخون فيها الامتداد الطويل لحماية ثغور الإسلام، وتحقيق نبوءة فتح القسطنطينية على يد محمد الفاتح، والوقوف سداً منيعاً ضد التغلغل البرتغالي والصفوي، مع رصد عوامل الجمود والضعف المتأخرة.",
+                orientalists: "تُدرس لديهم بكثافة تحت مسمى 'المسألة الشرقية'. ينبهرون بالبنية العسكرية والتنظيمية المبكرة (الإنكشارية)، لكنهم غالباً ما يصورون الفترات المتأخرة بالركود وصراع 'الرجل المريض'، مائلين إلى تحليل علاقاتها المعقدة بالدول الأوروبية."
+            }
+        ];
+
+        let historyLoaded = false;
+
+        function loadHistory() {
+            const menu = document.getElementById('eras-menu');
+            menu.innerHTML = '';
+
+            historyData.forEach((era, index) => {
+                const btn = document.createElement('button');
+                btn.id = `era-btn-${index}`;
+                btn.className = `w-full text-right px-4 py-3 rounded-xl font-medium transition-all duration-300 text-sm ${index === 0 ? 'bg-emerald-900 text-white font-bold shadow-lg scale-105' : 'bg-white text-slate-700 hover:bg-emerald-50 hover:text-emerald-900'}`;
+                btn.innerText = era.title;
+                btn.onclick = () => selectEra(index);
+                menu.appendChild(btn);
+            });
+
+            selectEra(0);
+            historyLoaded = true;
+        }
+
+        function selectEra(index) {
+            // إعادة ضبط أشكال الأزرار
+            historyData.forEach((_, i) => {
+                const btn = document.getElementById(`era-btn-${i}`);
+                if(btn) {
+                    btn.className = `w-full text-right px-4 py-3 rounded-xl font-medium transition-all duration-300 text-sm ${i === index ? 'bg-emerald-900 text-white font-bold shadow-lg scale-105' : 'bg-white text-slate-700 hover:bg-emerald-50 hover:text-emerald-900'}`;
+                }
+            });
+
+            // عرض البيانات مع تأثيرات بصرية
+            const data = historyData[index];
+            const titleEl = document.getElementById('era-title');
+            const descEl = document.getElementById('era-desc');
+            const muslimsEl = document.getElementById('era-muslims');
+            const orientalistsEl = document.getElementById('era-orientalists');
+
+            // تفعيل أنيميشن عند تغيير المحتوى
+            [titleEl, descEl, muslimsEl, orientalistsEl].forEach(el => {
+                el.classList.add('opacity-0', 'translate-x-4');
+                el.classList.remove('opacity-100', 'translate-x-0');
+            });
+
+            setTimeout(() => {
+                titleEl.innerText = data.title;
+                descEl.innerText = data.desc;
+                muslimsEl.innerText = data.muslims;
+                orientalistsEl.innerText = data.orientalists;
+
+                [titleEl, descEl, muslimsEl, orientalistsEl].forEach(el => {
+                    el.classList.add('transition-all', 'duration-500');
+                    el.classList.remove('opacity-0', 'translate-x-4');
+                    el.classList.add('opacity-100', 'translate-x-0');
+                });
+            }, 300);
+        }
+
+        // تشغيل الجلب التلقائي للسور عند تشغيل الصفحة أول مرة
+        window.onload = () => {
+            fetchSurahs();
+            // تفعيل أنيميشن الفوتر عند التحميل
+            document.querySelector('footer').classList.add('opacity-100', 'transition-opacity', 'duration-1000');
+        };
+
+        // إضافة تأثيرات انتقالية عالمية
+        document.body.classList.add('opacity-0');
+        setTimeout(() => {
+            document.body.classList.add('transition-opacity', 'duration-500', 'opacity-100');
+        }, 10);
+    </script>
+</body>
+</html>
