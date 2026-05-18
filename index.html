@@ -4,11 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مِداد الذِّكر | الموسوعة الإسلامية الشاملة</title>
-    <!-- تضمين خطوط جوجل الحديثة -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <!-- تضمين مكتبة Tailwind CSS للتصميم العصري -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -39,14 +37,99 @@
         body { font-family: 'Tajawal', sans-serif; background-color: #FDFBF7; }
         .quran-text { font-family: 'Amiri', serif; }
     </style>
-</head>
-<body class="text-slate-800 transition-colors duration-300">
 
-    <!-- الهيدر والnav -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, updateDoc, doc } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBp7gZ7bbabIGrokehXeZH9OaNqs6-tEZY",
+            authDomain: "medad-ezikr.firebaseapp.com",
+            projectId: "medad-ezikr",
+            storageBucket: "medad-ezikr.firebasestorage.app",
+            messagingSenderId: "235096064459",
+            appId: "1:235096064459:web:2e6bae4c2e8c604f14b64e",
+            measurementId: "G-1L6L0X1RXX"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // توليد معرف سري وفريد لجهاز الزائر للحفاظ على خصوصية استفساراته
+        if (!localStorage.getItem('visitor_secret_id')) {
+            localStorage.setItem('visitor_secret_id', 'user_' + Math.random().toString(36).substr(2, 9) + Date.now());
+        }
+        window.visitorSecretId = localStorage.getItem('visitor_secret_id');
+
+        // جعل الدوال متاحة عالمياً ليتم استدعاؤها من عناصر الـ HTML
+        window.submitQuestion = async function() {
+            const input = document.getElementById('user-question-input');
+            const questionText = input.value.trim();
+            if(!questionText) return alert("من فضلك اكتب سؤالك أولاً!");
+
+            try {
+                await addDoc(collection(db, "questions"), {
+                    eraIndex: window.currentEraIndex,
+                    question: questionText,
+                    reply: null,
+                    timestamp: Date.now(),
+                    userId: window.visitorSecretId // ربط السؤال بمعرف الزائر الخاص
+                });
+                input.value = '';
+            } catch (error) {
+                console.error("خطأ أثناء إرسال السؤال سحابياً:", error);
+                alert("حدث خطأ أثناء الإرسال، تأكد من تفعيل قواعد الحماية في فيربيز.");
+            }
+        }
+
+        window.submitReply = async function(id) {
+            const input = document.getElementById(`reply-input-${id}`);
+            const replyText = input.value.trim();
+            if(!replyText) return alert("من فضلك اكتب الرد أولاً!");
+
+            try {
+                const docRef = doc(db, "questions", id);
+                await updateDoc(docRef, {
+                    reply: replyText
+                });
+            } catch (error) {
+                console.error("حدث خطأ أثناء إرسال الرد:", error);
+            }
+        }
+
+        // الاستماع الفوري لقاعدة البيانات وتحديث واجهة المستخدم
+        const q = query(collection(db, "questions"), orderBy("timestamp", "asc"));
+        onSnapshot(q, (snapshot) => {
+            window.allFirebaseQuestions = [];
+            snapshot.forEach((doc) => {
+                window.allFirebaseQuestions.push({ id: doc.id, ...doc.data() });
+            });
+            // إعادة التحديث الفوري للواجهات
+            if (typeof window.renderQuestions === 'function') window.renderQuestions();
+            if (typeof window.renderDevQuestions === 'function') window.renderDevQuestions();
+        });
+    </script>
+</head>
+<body class="text-slate-800 transition-colors duration-300 relative min-h-screen pb-20" onload="fetchSurahs()">
+
+    <div class="fixed bottom-6 right-6 z-[999] flex flex-col items-end pointer-events-none">
+        <div class="bg-emerald-900 border-2 border-gold-500 text-white p-4 rounded-2xl shadow-2xl flex items-center gap-4 pointer-events-auto transition-all duration-300 hover:scale-105 group max-w-xs">
+            <div class="text-right flex-1">
+                <span class="block text-[10px] text-gold-500 font-bold mb-0.5 tracking-wider">مطور الموقع</span>
+                <h5 class="text-xs font-bold whitespace-nowrap text-white">AHMED WAEL SAAD</h5>
+                <p class="text-[10px] text-emerald-200/80 mt-0.5">متاح للاستشارات البرمجية</p>
+            </div>
+            <a href="https://wa.me/201067579526" target="_blank" rel="noopener noreferrer" class="bg-emerald-800 hover:bg-emerald-700 p-2.5 rounded-xl border border-gold-500/30 transition-all duration-300 group-hover:border-gold-500 flex items-center justify-center relative">
+                <span class="absolute inline-flex h-full w-full rounded-xl bg-gold-500 opacity-20 animate-ping left-0 top-0"></span>
+                <svg class="w-5 h-5 text-gold-500 fill-current" viewBox="0 0 24 24">
+                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397 0 11.948 0c3.179.001 6.165 1.24 8.413 3.494 2.25 2.253 3.487 5.244 3.484 8.425-.003 6.599-5.342 11.946-11.893 11.946-1.993-.001-3.951-.5-5.688-1.448L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.623-1.023-5.09-2.885-6.956C16.528 1.984 14.069 1.96 11.95 1.96c-5.437 0-9.86 4.37-9.864 9.8 0 1.737.478 3.436 1.388 4.933l-.994 3.633 3.717-.973zm13.066-5.633c-.29-.146-1.72-.849-1.985-.946-.266-.097-.459-.146-.653.146-.193.291-.748.946-.917 1.14-.168.194-.338.219-.628.073-.29-.146-1.227-.452-2.34-1.444-.866-.773-1.451-1.728-1.62-2.02-.169-.291-.018-.448.127-.593.13-.13.29-.34.436-.509.145-.17.193-.291.29-.485.097-.194.049-.364-.025-.509-.072-.146-.653-1.577-.893-2.159-.233-.562-.471-.485-.653-.495l-.556-.007c-.193 0-.507.073-.772.364-.266.291-1.014.994-1.014 2.424 0 1.43 1.039 2.813 1.184 3.007.145.194 2.044 3.121 4.952 4.378.692.299 1.233.479 1.654.613.695.221 1.328.19 1.829.115.557-.083 1.72-.703 1.962-1.383.242-.679.242-1.262.17-1.383-.074-.12-.271-.194-.562-.34z"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
     <header class="bg-emerald-900 text-white shadow-xl sticky top-0 z-50 border-b-2 border-gold-500">
         <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
-            
-            <!-- جزء الصورة والعنوان -->
             <div class="flex items-center gap-3">
                 <img src="mrhesham.jpeg" alt="mrhesham" class="h-12 w-12 rounded-full object-cover border-2 border-gold-500 shadow-lg">
                 <div class="text-right">
@@ -54,28 +137,20 @@
                     <p class="text-xs text-emerald-200 mt-1">بوابتك للتاريخ الإسلامي والقرآن الكريم</p>
                 </div>
             </div>
-            
-            <nav class="flex gap-2">
+            <nav class="flex flex-wrap gap-2 justify-center">
                 <button onclick="switchTab('quran')" id="btn-quran" class="px-6 py-2 rounded-full bg-gold-500 text-emerald-950 font-bold shadow transition-all">القرآن الكريم</button>
                 <button onclick="switchTab('history')" id="btn-history" class="px-6 py-2 rounded-full bg-emerald-800 text-emerald-100 hover:bg-emerald-700 font-bold transition-all hover:scale-105 active:scale-100">التاريخ الإسلامي</button>
-                <a href="https://wa.me/201067579526" target="_blank" class="px-6 py-2 rounded-full bg-emerald-700 text-emerald-100 font-bold shadow transition-all hover:bg-emerald-600 hover:scale-105 active:scale-100">المطور AHMED WAEL</a>
+                <button onclick="toggleDevPanel()" class="px-6 py-2 rounded-full bg-emerald-700 text-emerald-100 font-bold shadow transition-all hover:bg-emerald-600 hover:scale-105 active:scale-100 border border-gold-500/30">لوحة المطور</button>
             </nav>
         </div>
     </header>
 
-    <!-- محتوى شق القرآن الكريم -->
     <main id="quran-section" class="container mx-auto px-4 py-8">
-        <!-- كارت الترحيب والدعاء -->
         <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100 mb-8 text-center hover:shadow-xl transition-shadow duration-300">
             <h2 class="text-2xl font-bold text-emerald-900 mb-2">المصحف الإلكتروني المتكامل</h2>
             <p class="text-slate-600 max-w-xl mx-auto text-sm mb-6">تصفح الـ 114 سورة كاملة، مع إمكانية الاستماع الصوتي والتفسير الميسر لكل آية.</p>
-
-            <!-- ========================================= -->
-            <!-- تم إضافة قسم الدعاء للعم هنا -->
             <div class="bg-emerald-50 border border-emerald-200 p-5 rounded-xl text-right max-w-2xl mx-auto shadow-inner relative overflow-hidden group">
-                <!-- أيقونة زخرفية خفيفة في الخلفية -->
                 <span class="absolute -left-4 -bottom-6 text-7xl text-emerald-100 transform rotate-12 opacity-50 transition-transform group-hover:rotate-0">🤲</span>
-                
                 <h4 class="font-bold text-emerald-900 mb-2 relative z-10 flex items-center gap-2">
                     <span class="text-gold-600 transition-transform group-hover:scale-125">✦</span>
                     دعاء لعمي الغالي
@@ -84,16 +159,12 @@
                     "اللهم اغفر لعمي وارحمه، وعافه واعف عنه، وأكرم نزله، ووسع مدخله، واغسله بالماء والثلج والبرد، ونقه من الخطايا كما ينقى الثوب الأبيض من الدنس. اللهم جازه بالحسنات إحساناً، وبالسيئات عفواً وغفراناً، واجعل قبره روضة من رياض الجنة، واجمعه مع النبيين والصديقين والشهداء والصالحين في الفردوس الأعلى."
                 </p>
             </div>
-            <!-- ========================================= -->
-
         </div>
 
-        <!-- شبكة عرض السور (سيتم ملؤها عبر الجافاسكريبت) -->
         <div id="surahs-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             <div class="text-center py-12 col-span-full text-emerald-900 animate-pulse">جاري تحميل سور القرآن الكريم...</div>
         </div>
 
-        <!-- مودال (نافذة منبثقة) لعرض السورة عند الضغط عليها -->
         <div id="surah-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50 backdrop-blur-sm transition-opacity duration-300">
             <div class="bg-ivory w-full max-w-4xl h-[85vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-gold-500 scale-90 transition-transform duration-300">
                 <div class="bg-emerald-900 p-4 text-white flex justify-between items-center">
@@ -104,61 +175,96 @@
                     <audio id="audio-player" controls class="w-full sm:w-2/3 h-10 rounded shadow"></audio>
                     <span id="modal-info" class="text-sm font-medium text-emerald-900 bg-white px-3 py-1 rounded-full shadow-sm hover:scale-105 transition-transform"></span>
                 </div>
-                <div id="modal-content" class="p-8 overflow-y-auto flex-1 leading-loose text-center quran-text text-2xl space-y-4 text-emerald-950 select-none">
-                    <!-- الآيات تظهر هنا -->
-                </div>
+                <div id="modal-content" class="p-8 overflow-y-auto flex-1 leading-loose text-center quran-text text-2xl space-y-4 text-emerald-950 select-none"></div>
             </div>
         </div>
     </main>
 
-    <!-- محتوى شق التاريخ الإسلامي -->
     <main id="history-section" class="container mx-auto px-4 py-8 hidden">
         <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100 mb-8 text-center hover:shadow-xl transition-shadow duration-300">
-            <h2 class="text-2xl font-bold text-emerald-900 mb-2">موسوعة الحقب التاريخية</h2>
-            <p class="text-slate-600 max-w-2xl mx-auto text-sm">استكشف العصور الإسلامية المتعاقبة من خلال مقارنة موضوعية بين كتابات المسلمين ورؤية المستشرقين الغربيين.</p>
+            <h2 class="text-2xl font-bold text-emerald-900 mb-2">موسوعة الحقب التاريخية والدراسات التفصيلية</h2>
+            <p class="text-slate-600 max-w-2xl mx-auto text-sm">استكشف العصور الإسلامية من خلال مقارنة موضوعية، مع إمكانية طرح استفساراتك وتلقي الردود المباشرة من المطور.</p>
         </div>
 
-        <!-- القائمة الجانبية والمحتوى للتاريخ -->
-        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
-            <!-- قائمة العصور -->
-            <div class="lg:col-span-1 flex flex-col gap-2" id="eras-menu">
-                <!-- الأزرار مدمجة بالأسفل ويتم تفعيلها بالجافاسكريبت -->
+        <div id="dev-panel" class="hidden bg-emerald-950 text-white rounded-2xl p-6 mb-8 border border-gold-500/40 shadow-2xl">
+            <div class="flex justify-between items-center border-b border-emerald-800 pb-3 mb-4">
+                <h3 class="text-xl font-bold text-gold-500 flex items-center gap-2">🛠️ لوحة تحكم المطور (Ahmed Wael)</h3>
+                <button onclick="toggleDevPanel()" class="text-slate-400 hover:text-white">&times; إغلاق</button>
             </div>
-            <!-- تفاصيل العصر المختار -->
-            <div class="lg:col-span-3 bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-emerald-100 group transition-all duration-300 hover:shadow-2xl">
-                <h3 id="era-title" class="text-3xl font-bold text-emerald-900 mb-4 border-b pb-2 border-gold-500 font-quran transition-colors group-hover:border-gold-600"></h3>
-                <p id="era-desc" class="text-slate-600 mb-6 leading-relaxed bg-emerald-50/50 p-4 rounded-xl text-sm transition-colors group-hover:bg-emerald-100/50"></p>
+            <div id="dev-questions-list" class="space-y-4 max-h-60 overflow-y-auto pr-2"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-3 flex flex-col gap-2" id="eras-menu"></div>
+            
+            <div class="lg:col-span-5 bg-white rounded-2xl p-6 shadow-sm border border-emerald-100 group transition-all duration-300 hover:shadow-2xl">
+                <h3 id="era-title" class="text-3xl font-bold text-emerald-900 mb-4 border-b pb-2 border-gold-500 font-quran"></h3>
+                <p id="era-desc" class="text-slate-600 mb-6 leading-relaxed bg-emerald-50/50 p-4 rounded-xl text-sm"></p>
                 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="bg-emerald-50/30 p-5 rounded-xl border-r-4 border-emerald-700 transition-all hover:scale-105">
-                        <h4 class="font-bold text-lg text-emerald-800 mb-3 flex items-center gap-2">
-                            <span class="transition-transform group-hover:rotate-12">📖</span> مصادر ومؤرخو المسلمين
-                        </h4>
-                        <p id="era-muslims" class="text-slate-700 text-sm leading-relaxed whitespace-pre-line Amiri"></p>
-                    </div>
-                    <div class="bg-amber-50/30 p-5 rounded-xl border-r-4 border-gold-500 transition-all hover:scale-105">
-                        <h4 class="font-bold text-lg text-gold-600 mb-3 flex items-center gap-2">
-                            <span class="transition-transform group-hover:rotate-12">🌍</span> نظرة المستشرقين والغرب
-                        </h4>
-                        <p id="era-orientalists" class="text-slate-700 text-sm leading-relaxed whitespace-pre-line Amiri"></p>
+                <div class="mb-6 bg-ivory border border-gold-500/20 rounded-xl p-4 shadow-inner">
+                    <h4 class="font-bold text-emerald-900 mb-3 flex items-center gap-2 text-xs border-b pb-1 border-dashed border-gold-500/30">
+                        🔍 بطاقة الدراسة التفصيلية للعصر
+                    </h4>
+                    <div class="grid grid-cols-1 gap-3 text-xs">
+                        <div class="bg-white p-2 rounded-lg border border-emerald-50">
+                            <span class="block text-slate-400 font-medium mb-0.5">العاصمة المركزية:</span>
+                            <span id="era-capital" class="font-bold text-emerald-800 text-xs"></span>
+                        </div>
+                        <div class="bg-white p-2 rounded-lg border border-emerald-50">
+                            <span class="block text-slate-400 font-medium mb-0.5">أبرز الحكام والخلفاء:</span>
+                            <span id="era-leaders" class="font-bold text-emerald-800 text-xs"></span>
+                        </div>
+                        <div class="bg-white p-2 rounded-lg border border-emerald-50">
+                            <span class="block text-slate-400 font-medium mb-0.5">أهم المعالم الحضارية:</span>
+                            <span id="era-monuments" class="font-bold text-emerald-800 text-xs"></span>
+                        </div>
                     </div>
                 </div>
+
+                <div class="flex flex-col gap-4 mb-4">
+                    <div class="bg-emerald-50/30 p-4 rounded-xl border-r-4 border-emerald-700">
+                        <h4 class="font-bold text-md text-emerald-800 mb-2 flex items-center gap-2">📖 مصادر ومؤرخو المسلمين</h4>
+                        <p id="era-muslims" class="text-slate-700 text-xs leading-relaxed whitespace-pre-line Amiri"></p>
+                    </div>
+                    <div class="bg-amber-50/30 p-4 rounded-xl border-r-4 border-gold-500">
+                        <h4 class="font-bold text-md text-gold-600 mb-2 flex items-center gap-2">🌍 نظرة المستشرقين والغرب</h4>
+                        <p id="era-orientalists" class="text-slate-700 text-xs leading-relaxed whitespace-pre-line Amiri"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-4 bg-white rounded-2xl p-6 shadow-sm border border-emerald-100 sticky top-24">
+                <h4 class="font-bold text-xl text-emerald-900 mb-2 flex items-center gap-2">💬 صندوق استفساراتي الخاصة</h4>
+                <p class="text-slate-500 text-xs mb-4">اسأل المطور عن أي تفاصيل تاريخية أو تقنية، واستفساراتك تظهر لك وحدك بكل سرية.</p>
+                
+                <div class="flex flex-col gap-2 mb-6">
+                    <textarea id="user-question-input" rows="3" placeholder="اكتب استفسارك التاريخي السري حول هذا العصر هنا..." class="w-full px-4 py-2 text-sm border border-emerald-100 rounded-xl focus:outline-none focus:border-gold-500 bg-emerald-50/20 resize-none"></textarea>
+                    <button onclick="submitQuestion()" class="w-full py-2.5 text-sm bg-gold-500 text-emerald-950 font-bold rounded-xl hover:bg-gold-600 transition-colors shadow-md shadow-gold-500/10">إرسال الاستفسار السري</button>
+                </div>
+
+                <div id="questions-display-container" class="space-y-4 max-h-[400px] overflow-y-auto pl-1"></div>
             </div>
         </div>
     </main>
 
-    <footer class="bg-emerald-950 text-emerald-200 py-6 mt-12 border-t border-emerald-900 text-center text-sm">
-        <p>© 2026 مِداد الذِّكر. جميع الحقوق محفوظة.</p>
-        <p class="mt-2 text-xs">تطوير: 
-            <a href="https://wa.me/201067579526" target="_blank" class="text-gold-500 hover:text-gold-600 transition-colors">
-                AHMED WAEL SAAD
-            </a>
-        </p>
+    <footer class="bg-emerald-950 text-emerald-200 py-8 mt-16 border-t-2 border-gold-500 text-center text-sm">
+        <div class="container mx-auto px-4">
+            <p class="font-quran text-lg text-gold-500 mb-2">مِداد الذِّكر</p>
+            <p class="text-xs text-emerald-300/70 mb-4">جميع الحقوق محفوظة © 2026</p>
+            <div class="w-16 h-0.5 bg-gold-500/30 mx-auto mb-4"></div>
+            <p class="text-xs">تطوير وإشراف هندسي: 
+                <a href="https://wa.me/201067579526" target="_blank" rel="noopener noreferrer" class="text-gold-500 hover:text-gold-600 transition-colors font-bold tracking-wide border-b border-dashed border-gold-500/40 pb-0.5 mx-1">
+                    AHMED WAEL SAAD
+                </a>
+            </p>
+        </div>
     </footer>
 
-    <!-- كود الجافاسكريبت التشغيلي والداتا -->
     <script>
-        // 1. تبديل الأقسام الرئيسية (قرآن / تاريخ)
+        window.allFirebaseQuestions = [];
+        window.currentEraIndex = 0;
+        let historyLoaded = false;
+
         function switchTab(tab) {
             const qSec = document.getElementById('quran-section');
             const hSec = document.getElementById('history-section');
@@ -179,7 +285,6 @@
             }
         }
 
-        // 2. شق القرآن الكريم: جلب البيانات من الـ API
         let allSurahs = [];
         async function fetchSurahs() {
             try {
@@ -188,7 +293,7 @@
                 allSurahs = data.data;
                 renderSurahs();
             } catch (error) {
-                document.getElementById('surahs-container').innerHTML = `<div class="text-red-600 text-center col-span-full">عذراً، حدث خطأ أثناء تحميل السور. تأكد من اتصالك بالإنترنت.</div>`;
+                document.getElementById('surahs-container').innerHTML = `<div class="text-red-600 text-center col-span-full">عذراً، حدث خطأ أثناء تحميل السور.</div>`;
             }
         }
 
@@ -203,7 +308,7 @@
                     <div class="flex-1">
                         <span class="text-xs font-bold text-gold-600 bg-gold-50 px-2 py-1 rounded transition-colors group-hover:bg-gold-100">${surah.number}</span>
                         <h3 class="text-lg font-bold text-emerald-900 group-hover:text-emerald-700 transition-colors mt-2 Amiri">${surah.name}</h3>
-                        <p class="text-xs text-slate-400 mt-1 transition-colors group-hover:text-slate-500">${surah.revelationType === 'Meccan' ? 'مكية' : 'مدنية'} • ${surah.numberOfAyahs} آية</p>
+                        <p class="text-xs text-slate-400 mt-1">${surah.revelationType === 'Meccan' ? 'مكية' : 'مدنية'} • ${surah.numberOfAyahs} آية</p>
                     </div>
                     <div class="text-2xl text-emerald-200 group-hover:text-gold-500 transition-colors transform group-hover:rotate-12">📖</div>
                 `;
@@ -228,7 +333,6 @@
             document.getElementById('modal-info').innerText = `${type === 'Meccan' ? 'مكية' : 'مدنية'} | ${ayahs} آية`;
             content.innerHTML = '<div class="animate-pulse">جاري تحميل الآيات...</div>';
             
-            // إعداد المشغل الصوتي (الشيخ مشاري العفاسي كمثال)
             const audio = document.getElementById('audio-player');
             audio.src = `https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${id}.mp3`;
             audio.load();
@@ -238,18 +342,17 @@
                 const data = await res.json();
                 let surahText = '';
                 
-                // إزالة البسملة من بداية السور عدا الفاتحة والتوبة لضبط العرض التجميلي
                 data.data.ayahs.forEach((ayah, index) => {
                     let text = ayah.text;
                     if(id !== 1 && id !== 9 && index === 0) {
-                        text = text.replace("بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ", "");
+                        text = text.replace("بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ", "");
                     }
-                    surahText += `<span class="hover:text-emerald-700 transition-colors">${text}</span> <span class="text-gold-600 font-sans text-lg mx-1 font-bold transition-colors hover:text-gold-700">﴿${ayah.numberInSurah}﴾</span> `;
+                    surahText += `<span class="hover:text-emerald-700 transition-colors">${text}</span> <span class="text-gold-600 font-sans text-lg mx-1 font-bold">﴿${ayah.numberInSurah}﴾</span> `;
                 });
 
-                content.innerHTML = id !== 9 && id !== 1 ? `<div class="text-gold-600 mb-4 block text-3xl transition-colors hover:text-gold-700">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>` + surahText : surahText;
+                content.innerHTML = id !== 9 && id !== 1 ? `<div class="text-gold-600 mb-4 block text-3xl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>` + surahText : surahText;
             } catch (error) {
-                content.innerHTML = '<div class="text-red-600">خطأ في تحميل نص السورة. حاول مرة أخرى.</div>';
+                content.innerHTML = '<div class="text-red-600">خطأ في تحميل نص السورة.</div>';
             }
         }
 
@@ -269,54 +372,71 @@
             }, 300);
         }
 
-        // 3. شق التاريخ الإسلامي: الداتا والتحكم
         const historyData = [
-            // (تظل بيانات الداتا كما هي دون تغيير)
             {
                 title: "عصر الخلفاء الراشدين",
-                desc: "الفترة الممتدة من بعد وفاة النبي ﷺ وحكّم فيها الخلفاء الأربعة أبو بكر، عمر، عثمان، وعلي رضي عنهم، وتميزت بالشورى والعدل المطلق والفتوحات التأسيسية.",
-                muslims: "تجمع المصادر كـ (تاريخ الطبري) و(البداية والنهاية) لابن كثير على أنها الحقبة النموذجية لتطبيق قيم الإسلام السياسية والاجتماعية. تُبرز الروايات الزهد، التضحية، وسرعة انتشار الدين بفضل الأخلاق والعبقرية العسكرية والإدارية (مثل تدوين الدواوين في عهد عمر).",
-                orientalists: "ينظر مستشرقون مثل (ويلهوزن) و(مير) إليها كفترة انتقال حرجة من القبلية إلى الدولة. يركزون بشكل مكثف على الصراعات السياسية والفتنة الكبرى، ومقتل عثمان وعلي، محللين ذلك من منظور اقتصادي واجتماعي ناتج عن التوسع السريع، بدلاً من الدوافع الدينية المحضة."
+                capital: "المدينة المنورة (ثم الكوفة مؤخراً)",
+                leaders: "أبو بكر الصديق، عمر بن الخطاب، عثمان بن عفان، علي بن أبي طالب رضي عنهم",
+                monuments: "تأسيس دواوين الدولة، جمع القرآن الكريم في مصحف واحد، بناء مدينة الكوفة والفسطاط",
+                desc: "الفترة الممتدة من بعد وفاة النبي ﷺ وحكّم فيها الخلفاء الأربعة، وتميزت بالشورى والعدل المطلق والفتوحات التأسيسية الباهرة لانتشار الإسلام.",
+                muslims: "تجمع المصادر كـ (تاريخ الطبري) و(البداية والنهاية) لابن كثير على أنها الحقبة النموذجية لتطبيق قيم الإسلام السياسية والاجتماعية.",
+                orientalists: "ينظر مستشرقون مثل (ويلهوزن) و(مير) إليها كفترة انتقال حرجة من القبلية إلى الدولة. يركزون بشكل مكثف على الصراعات السياسية الفتنة الكبرى."
             },
             {
                 title: "الدولة الأموية",
-                desc: "أولى السلالات الحاكمة في الإسلام (41 هـ - 132 هـ)، اتخذت من دمشق عاصمة لها، وشهدت أكبر حركة توسع جغرافي في تاريخ الإسلام مع الاهتمام بالعمارة.",
-                muslims: "تراها المصادر حقبة الفتوحات العظمى (فتح الأندلس وبلاد ما وراء النهر)، وتأسيس البنية الإمبراطورية كتعريب الدواوين وسك العملة الإسلامية، مع نقد لبعض الممارسات الوراثية وتفضيل العنصر العربي في بعض الفترات.",
-                orientalists: "يركز المستشرقون (مثل برونو وبلايتس) على إبراز الأمويين كـ 'ملوك علمانيين' أسسوا دولة عربية قومية أكثر منها إسلامية. ينبهرون بالعمائر كالمسجد الأموي وقبة الصخرة ويرون في معاوية بن أبي سفيان نموذجاً للسياسي البراغماتي العبقري."
+                capital: "دمشق (سوريا)",
+                leaders: "معاوية بن أبي سفيان، عبد الملك بن مروان، عمر بن عبد العزيز، هشام بن عبد الملك",
+                monuments: "الجامع الأموي بدمشق, قبة الصخرة في القدس، تعريب الدواوين وسك الدينار الذهبي الإسلامي",
+                desc: "أولى السلالات الحاكمة في الإسلام (41 هـ - 132 هـ)، وشهدت أكبر حركة توسع جغرافي في تاريخ الإسلام وصياغة الهوية السياسية للدولة.",
+                muslims: "تراها المصادر حقبة الفتوحات العظمى (فتح الأندلس وبلاد ما وراء النهر)، وتأسيس البنية الإمبراطورية كتعريب الدواوين وسك العملة.",
+                orientalists: "يركز المستشرقون (مثل برونو وبلايتس) على إبراز الأمويين كـ 'ملوك علمانيين' أسسوا دولة عربية قومية أكثر منها إسلامية."
             },
             {
                 title: "الدولة العباسية",
-                desc: "العصر الذهبي للعلوم والثقافة الإسلامية (132 هـ - 656 هـ)، وعاصمتها بغداد التي أصبحت مركزاً حضارياً للعالم كله حتى سقوطها على يد المغول.",
-                muslims: "يحتفي المؤرخون المسلمون بالازدهار العلمي الفقهي والكوني (بيت الحكمة)، وظهور المذاهب الأربعة، والتصدي لحركات الزندقة، مع رصد التراجع السياسي اللاحق بنفوذ الأعاجم وسقوط بغداد المأساوي.",
-                orientalists: "تثير هذه الفترة شغف المستشرقين بشكل واسع (مثل هاملتون جيب). يركزون على حركة الترجمة الضخمة للفلسفة اليونانية، ويرون أن العباسيّين صبغوا الدولة بالطابع الفارسي الإداري، ويدرسون الصراع بين العقل والنقل (كالمعتزلة والحنابلة)."
+                capital: "بغداد (العراق) / سامراء لفترة وجيزة",
+                leaders: "أبو جعفر المنصور، هارون الرشيد، المأمون، المعتصم بالله",
+                monuments: "بيت الحكمة ببغداد، المدرسة المستنصرية، جامع ملوية سامراء",
+                desc: "العصر الذهبي للعلوم والثقافة الإسلامية (132 هـ - 656 هـ)، حيث أصبحت عاصمتها بغداد مركزاً علمياً وحضارياً تقصده شتى شعوب الأرض.",
+                muslims: "يحتفي المؤرخون المسلمون بالازدهار العلمي الفقهي والكوني (بيت الحكمة)، وظهور المذاهب الأربعة، والتصدي لحركات الزندقة.",
+                orientalists: "تثير هذه الفترة شغف المستشرقين بشكل واسع (مثل هاملتون جيب). يركزون على حركة الترجمة الضخمة للفلسفة اليونانية."
             },
             {
                 title: "الدولة الفاطمية",
-                desc: "دولة قامت في شمال إفريقيا ثم توسعت إلى مصر والشام (297 هـ - 567 هـ)، متخذة من القاهرة عاصمة لها، ومؤسسة للجامع الأزهر لنشر المذهب الشيعي الإسماعيلي.",
-                muslims: "ينظر إليها السواد الأعظم من المؤرخين السُنّة (كالمقريزي وابن خلدون) بنوع من الحذر العقدي، لكنهم يقرون بالثراء الثقافي، والتنظيم الإداري الفذ، وتأسيس القاهرة والأزهر كمنارات علمية، وتحسن الأحوال المعيشية في فترات صعودها.",
-                orientalists: "يهتم بها المستشرقون لدراسة الفلسفة الإسماعيلية المعقدة والتنظيم السري للدعوة. يبحث مستشرقون مثل (برنارد لويس) في بنية الاقتصاد الفاطمي وعلاقاتهم التجارية مع الغرب وعمارتهم الفريدة."
+                capital: "المهدية (تونس) ثم القاهرة (مصر)",
+                leaders: "عبيد الله المهدي، المعز لدين الله، العزيز بالله، الحاكم بأمر الله",
+                monuments: "تأسيس مدينة القاهرة، بناء الجامع الأزهر الشريف، دار الحكمة الفاطمية",
+                desc: "دولة قامت في المغرب ثم تمددت إلى مصر والشام (297 هـ - 567 هـ). تميزت بالعمارة الإسلامية الفريدة والاحتفالات الشعبية العريقة.",
+                muslims: "يركز المقريزي في خططه على البذخ العمراني والازدهار الاقتصادي بمصر، مع الإشارة للتباين المذهبي بين الحكام والشعب.",
+                orientalists: "يهتم المستشرق (برنارد لويس) بدراسة التنظيم السري للدعوة الفاطمية الفلسفية، ويعتبر القاهرة منافساً حقيقياً لبغداد العباسية."
             },
             {
-                title: "الدولة الزنكية والآيوبية",
-                desc: "حقبة قيام الجبهة الإسلامية الموحدة ضد الحملات الصليبية، برز فيها عماد الدين ونور الدين زنكي، ثم توجت بتأسيس صلاح الدين الأيوبي لدولته واستعادة القدس.",
-                muslims: "تعد من الصفحات المضيئة في كتب التاريخ الإسلامي (ككتابات ابن الأثير)؛ حيث يُصوّر القادة كأبطال ومجاهدين زاهدين أعادوا للأمة هيبتها ووحدتها العقائدية والسياسية.",
-                orientalists: "تحظى شخصية صلاح الدين باحترام استثنائي بين المستشرقين والمؤرخين الغربيين (مثل ستيفن رونسيمان)، حيث يُشاد بفروسيته، ونبله، وتسامحه مع الأسرى الصليبيين مقارنة بالوحشية الصليبية عند دخول القدس."
+                title: "الدولة الأيوبية",
+                capital: "القاهرة (مصر) / دمشق (سوريا)",
+                leaders: "صلاح الدين الأيوبي، الملك العادل، الملك الكامل، الصالح نجم الدين أيوب",
+                monuments: "قلعة صلاح الدين بالقاهرة، الأسوار الأيوبية، المدرسة الكاملية",
+                desc: "أسسها السلطان الناصر صلاح الدين (569 هـ - 648 هـ)، وقادت العالم الإسلامي في مواجهة الحملات الصليبية وحررت القدس الشريف.",
+                muslims: "يمجد ابن شداد وابن الأثير في مؤلفاتهم جهاد صلاح الدين، وحنكته العسكرية في معركة حطين، وإعادة الخطبة للعباسيين في مصر.",
+                orientalists: "يرسم المستشرقون (مثل رونسيمان) صورة نبيلة جداً لصلاح الدين، مشيدين بتسامحه الإنساني النادر مع أسرى الصليبيين بعد فتح القدس."
             },
             {
-                title: "دولة المماليك",
-                desc: "حكام عسكريون حكموا مصر والشام بعد الأيوبيين، ونجحوا في صد أكبر خطرين واجهوا الأمة الإسلامية: التتار (المغول) في عين جالوت، وتصفية الوجود الصليبي.",
-                muslims: "تُثمن المصادر (كابن إياس) دورهم المصيري كدروع لحماية بيضة الإسلام، وتأسيس نظام رعاية دينية واجتماعية وعمران مملوكي باهر في القاهرة، رغم النقد الموجه لصراعاتهم الداخلية على السلطة.",
-                orientalists: "يدرس الغرب نظام المماليك كأحد أغرب الأنظمة السياسية والعسكرية نجاحاً في التاريخ (حكم العبيد المحررين). يركزون على التحولات الاقتصادية، وتجارة التوابل، وطبيعة الفروسية المملوكية الحازمة."
+                title: "عصر المماليك",
+                capital: "القاهرة (مصر)",
+                leaders: "سيف الدين قطز، الظاهر بيبرس، المنصور قلاوون، الأشرف خليل، الناصر محمد",
+                monuments: "مسجد ومدرسة السلطان حسن, قلعة قايتباي، البيمارستان المنصوري",
+                desc: "حكموا مصر والشام (648 هـ - 923 هـ)، وحموا العالم الإسلامي من الفناء بصد التتار في (عين جالوت) وتصفية الوجود الصليبي تماماً.",
+                muslims: "يعتبر ابن خلدون والقلقشندي دولة المماليك معجزة تاريخية في التنظيم العسكري، ويصفون القاهرة حينها بأنها 'محط رحال العلم'.",
+                orientalists: "يدرس المستشرق (دافيد أيلون) البنية الفريدة لنظام المماليك العسكري وتأثيرهم على التجارة العالمية بين الشرق والغرب."
             },
             {
                 title: "الدولة العثمانية",
-                desc: "إمبراطورية إسلامية كبرى دامت لقرون (699 هـ - 1342 هـ)، نقلت مركز الخلافة إلى إسطنبول وفتحت القسطنطينية وتوسعت عميقاً في قلب أوروبا.",
-                muslims: "يرى المؤرخون فيها الامتداد الطويل لحماية ثغور الإسلام، وتحقيق نبوءة فتح القسطنطينية على يد محمد الفاتح، والوقوف سداً منيعاً ضد التغلغل البرتغالي والصفوي، مع رصد عوامل الجمود والضعف المتأخرة.",
-                orientalists: "تُدرس لديهم بكثافة تحت مسمى 'المسألة الشرقية'. ينبهرون بالبنية العسكرية والتنظيمية المبكرة (الإنكشارية)، لكنهم غالباً ما يصورون الفترات المتأخرة بالركود وصراع 'الرجل المريض'، مائلين إلى تحليل علاقاتها المعقدة بالدول الأوروبية."
+                capital: "بورصة ثم أدرنة ثم إسطنبول (القسطنطينية)",
+                leaders: "عثمان الأول، محمد الفاتح، سليم الأول، سليمان القانوني، عبد الحميد الثاني",
+                monuments: "مسجد آيا صوفيا (بعد تحويله)، جامع السلطان أحمد، قصر توبكابي",
+                desc: "إمبراطورية إسلامية واسعة (699 هـ - 1342 هـ)، نقلت الخلافة إلى الأناضول، وفتحت القسطنطينية، وبسطت نفوذها على ثلاث قارات.",
+                muslims: "توثق السجلات العثمانية ومؤرخو الشام حركة الجهاد نحو أوروبا (الفتوحات البلقانية) وحماية الحرمين الشريفين لقرون طويلة.",
+                orientalists: "يركز مستشرقون مثل (برنارد لويس) و(هاليل إينالجيك) على النظم الإدارية المعقدة (الديوان) والتنوع الديني الفريد داخل الدولة."
             }
         ];
-
-        let historyLoaded = false;
 
         function loadHistory() {
             const menu = document.getElementById('eras-menu');
@@ -336,7 +456,7 @@
         }
 
         function selectEra(index) {
-            // إعادة ضبط أشكال الأزرار
+            window.currentEraIndex = index;
             historyData.forEach((_, i) => {
                 const btn = document.getElementById(`era-btn-${i}`);
                 if(btn) {
@@ -344,45 +464,125 @@
                 }
             });
 
-            // عرض البيانات مع تأثيرات بصرية
             const data = historyData[index];
-            const titleEl = document.getElementById('era-title');
-            const descEl = document.getElementById('era-desc');
-            const muslimsEl = document.getElementById('era-muslims');
-            const orientalistsEl = document.getElementById('era-orientalists');
+            document.getElementById('era-title').innerText = data.title;
+            document.getElementById('era-desc').innerText = data.desc;
+            document.getElementById('era-capital').innerText = data.capital;
+            document.getElementById('era-leaders').innerText = data.leaders;
+            document.getElementById('era-monuments').innerText = data.monuments;
+            document.getElementById('era-muslims').innerText = data.muslims;
+            document.getElementById('era-orientalists').innerText = data.orientalists;
 
-            // تفعيل أنيميشن عند تغيير المحتوى
-            [titleEl, descEl, muslimsEl, orientalistsEl].forEach(el => {
-                el.classList.add('opacity-0', 'translate-x-4');
-                el.classList.remove('opacity-100', 'translate-x-0');
-            });
-
-            setTimeout(() => {
-                titleEl.innerText = data.title;
-                descEl.innerText = data.desc;
-                muslimsEl.innerText = data.muslims;
-                orientalistsEl.innerText = data.orientalists;
-
-                [titleEl, descEl, muslimsEl, orientalistsEl].forEach(el => {
-                    el.classList.add('transition-all', 'duration-500');
-                    el.classList.remove('opacity-0', 'translate-x-4');
-                    el.classList.add('opacity-100', 'translate-x-0');
-                });
-            }, 300);
+            window.renderQuestions();
+            window.renderDevQuestions();
         }
 
-        // تشغيل الجلب التلقائي للسور عند تشغيل الصفحة أول مرة
-        window.onload = () => {
-            fetchSurahs();
-            // تفعيل أنيميشن الفوتر عند التحميل
-            document.querySelector('footer').classList.add('opacity-100', 'transition-opacity', 'duration-1000');
-        };
+        // عرض الأسئلة والردود السحابية للمستخدم بحسب العصر المحدد (يعرض فقط الأسئلة الخاصة بهذا الزائر)
+        window.renderQuestions = function() {
+            const container = document.getElementById('questions-display-container');
+            if(!container) return;
+            container.innerHTML = '';
 
-        // إضافة تأثيرات انتقالية عالمية
-        document.body.classList.add('opacity-0');
-        setTimeout(() => {
-            document.body.classList.add('transition-opacity', 'duration-500', 'opacity-100');
-        }, 10);
+            // تصفية الأسئلة: يجب أن تكون تابعة للعصر الحالي + تنتمي لنفس الزائر الحالي فقط!
+            const currentEraQuestions = window.allFirebaseQuestions.filter(item => 
+                item.eraIndex === window.currentEraIndex && item.userId === window.visitorSecretId
+            );
+
+            if(currentEraQuestions.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 italic text-center py-4">ليست لديك استفسارات خاصة حول هذا العصر حالياً.</p>`;
+                return;
+            }
+
+            currentEraQuestions.forEach(item => {
+                const qaBox = document.createElement('div');
+                qaBox.className = "bg-slate-50 p-4 rounded-xl border border-slate-200/60 text-right shadow-sm";
+                
+                let replyHTML = `
+                    <div class="mt-3 bg-amber-50 border border-amber-100 p-3 rounded-lg text-xs">
+                        <span class="font-bold text-gold-600 block mb-1">⏳ قيد المراجعة:</span>
+                        <p class="text-slate-500 italic">سيرد المطور Ahmed Wael على سؤالك في أقرب وقت.</p>
+                    </div>
+                `;
+
+                if(item.reply) {
+                    replyHTML = `
+                        <div class="mt-3 bg-emerald-50 border border-emerald-100 p-3 rounded-lg text-xs">
+                            <span class="font-bold text-emerald-800 block mb-1">💡 رد المطور:</span>
+                            <p class="text-emerald-950 leading-relaxed">${item.reply}</p>
+                        </div>
+                    `;
+                }
+
+                qaBox.innerHTML = `
+                    <p class="text-xs text-slate-400 mb-1 font-mono">${new Date(item.timestamp).toLocaleDateString('ar-EG')}</p>
+                    <p class="text-sm font-medium text-slate-800 leading-relaxed">🙋‍♂️ سؤالي: ${item.question}</p>
+                    ${replyHTML}
+                `;
+                container.appendChild(qaBox);
+            });
+        }
+
+        // لوحة تحكم المطور: تعرض لك كل أسئلة الزوار (كل المعرفات) لترد عليها
+        window.renderDevQuestions = function() {
+            const container = document.getElementById('dev-questions-list');
+            if(!container) return;
+            container.innerHTML = '';
+
+            const currentEraQuestions = window.allFirebaseQuestions.filter(item => item.eraIndex === window.currentEraIndex);
+
+            if(currentEraQuestions.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 italic text-center py-4">لا توجد أسئلة من أي زائر حول هذا العصر حالياً.</p>`;
+                return;
+            }
+
+            currentEraQuestions.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-emerald-900/40 p-4 rounded-xl border border-emerald-800 text-right space-y-3";
+                
+                let replyArea = `
+                    <div class="flex gap-2">
+                        <input type="text" id="reply-input-${item.id}" placeholder="اكتب ردك البرمجي أو التاريخي هنا..." class="flex-1 px-3 py-1.5 text-xs text-slate-900 rounded-lg focus:outline-none">
+                        <button onclick="submitReply('${item.id}')" class="bg-gold-500 hover:bg-gold-600 text-emerald-950 text-xs font-bold px-4 py-1.5 rounded-lg transition-colors">إرسال الرد</button>
+                    </div>
+                `;
+
+                if(item.reply) {
+                    replyArea = `
+                        <p class="text-xs text-emerald-300 bg-emerald-950/80 p-2 rounded-lg border border-emerald-800">✍️ ردك الحالي: ${item.reply}</p>
+                        <div class="flex gap-2 mt-2">
+                            <input type="text" id="reply-input-${item.id}" placeholder="تعديل الرد الحالي..." class="flex-1 px-3 py-1.5 text-xs text-slate-900 rounded-lg focus:outline-none">
+                            <button onclick="submitReply('${item.id}')" class="bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold px-4 py-1.5 rounded-lg transition-colors">تحديث الرد</button>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-center text-[10px] text-emerald-400 border-b border-emerald-800/60 pb-1">
+                        <span>المُعرّف الخاص للزائر: ${item.userId}</span>
+                        <span>${new Date(item.timestamp).toLocaleString('ar-EG')}</span>
+                    </div>
+                    <p class="text-xs text-white font-medium">❓ السؤال: ${item.question}</p>
+                    ${replyArea}
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function toggleDevPanel() {
+            const panel = document.getElementById('dev-panel');
+            if(panel.classList.contains('hidden')) {
+                // طلب كلمة السر الأمنية لفتح لوحة التحكم كما طلبنا سابقاً
+                const pass = prompt("أدخل كلمة المرور السرية للمطور للدخول للوحة:");
+                if(pass === "3092004") { // استبدل 1234 بكلمة السر الخاصة بك
+                    panel.classList.remove('hidden');
+                    window.renderDevQuestions();
+                } else {
+                    alert("كلمة المرور خاطئة! الدخول غير مصرح.");
+                }
+            } else {
+                panel.classList.add('hidden');
+            }
+        }
     </script>
 </body>
 </html>
