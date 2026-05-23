@@ -34,8 +34,45 @@
         }
     </script>
     <style>
-        body { font-family: 'Tajawal', sans-serif; background-color: #FDFBF7; }
+        :root{
+            --bg: #FDFBF7;
+            --text: #0f172a;
+            --card: #ffffff;
+            --accent: #D4AF37;
+            --muted: #64748b;
+        }
+        .theme-dark{
+            --bg: #071921;
+            --text: #e6f7ee;
+            --card: #082826;
+            --accent: #FBBF24;
+            --muted: #94a3b8;
+        }
+        body { font-family: 'Tajawal', sans-serif; background-color: var(--bg); color: var(--text); transition: background-color .35s ease, color .35s ease; }
         .quran-text { font-family: 'Amiri', serif; }
+        .quiz-theme {
+            --quiz-card: #ffffff;
+            --quiz-border: #0B2F25;
+            --quiz-header: #0B2F25;
+            --quiz-header-text: #FDFBF7;
+            --quiz-accent: #D4AF37;
+            --quiz-button-bg: #0B2F25;
+            --quiz-button-text: #FDFBF7;
+            --quiz-option-bg: #ffffff;
+            --quiz-option-text: #0B2F25;
+            --quiz-option-border: #D4AF37;
+            --quiz-option-hover: #F8EFC6;
+            --quiz-progress: #D4AF37;
+        }
+        #quiz-section.quiz-theme #quiz-game-box { background-color: var(--quiz-card); border-color: var(--quiz-border); }
+        #quiz-section.quiz-theme #quiz-game-box .quiz-header { background: linear-gradient(135deg, var(--quiz-header) 0%, var(--quiz-accent) 100%); color: var(--quiz-header-text); border-color: rgba(255,255,255,.15); }
+        #quiz-section.quiz-theme #quiz-game-box .quiz-header h3 { color: var(--quiz-header-text); }
+        #quiz-section.quiz-theme #quiz-game-box #quiz-progress-bar { background-color: var(--quiz-progress); }
+        #quiz-section.quiz-theme .quiz-mode-btn { background-color: var(--quiz-button-bg); color: var(--quiz-button-text); }
+        #quiz-section.quiz-theme .quiz-mode-btn:hover { opacity: 0.92; }
+        #quiz-section.quiz-theme .quiz-option-btn { background-color: var(--quiz-option-bg); color: var(--quiz-option-text); border-color: var(--quiz-option-border); }
+        #quiz-section.quiz-theme .quiz-option-btn:hover { background-color: var(--quiz-option-hover); }
+        #quiz-section.quiz-theme #quiz-next-btn { background-color: var(--quiz-button-bg); color: var(--quiz-button-text); }
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #FDFBF7; }
         ::-webkit-scrollbar-thumb { background: #14634D; border-radius: 10px; }
@@ -88,7 +125,53 @@
                 console.error("خطأ في الإرسال:", error);
                 alert("حدث خطأ في النظام.");
             }
-        }
+                },
+                {
+                    title: "العصر الأندلسي والمرابطون/الموحدون",
+                    desc: "يمثل هذا العصر قمة الحضارة الإسلامية في الغرب، حيث ازدهرت المدن كالقرطبة وغرناطة وظهرت مدارس فكرية وعلمية وفنية متقدمة أثرت أوروبا فيما بعد.",
+                    capital: "قرطبة، غرناطة، إشبيلية",
+                    leaders: "عبد الرحمن الداخل، يوسف بن تاشفين، ابن تاشفين، أبو يحيى الموحدي، السلطان المنصور",
+                    monuments: "مسجد قرطبة الكبير، قصر الحمراء، نظام السدود والري المتقدم بالأندلس.",
+                    muslims: "يركز المؤرخون المسلمون على براعة الأندلسيين في الجمع بين التراث الإسلامي والأندلسي المحلي، وإسهاماتهم في الطب والفلسفة والعلوم التطبيقية.",
+                    orientalists: "يشيد المستشرقون بإسهامات الأندلسيين في نقل المعرفة إلى أوروبا، وتطوير الموسيقى والهندسة المعمارية، مع دراسة علاقات التعايش بين الأديان في المجتمع الأندلسي."
+                },
+                {
+                    title: "الدولة الفاطمية والشيعية السياسية",
+                    desc: "امتد نفوذ الدولة الفاطمية في شمال أفريقيا ومصر وامتاز بعصر ذهبي من العمران والثقافة الشيعية الإسماعيلية، وأنشأوا مؤسسات دعوية وحضارية بارزة.",
+                    capital: "المهدية (تونس) ثم القاهرة",
+                    leaders: "المهدي لأهل البيت، الحاكم بأمر الله، العزيز بالله",
+                    monuments: "الفسطاط والقاهرة الفاطمية، وتأسيس دور علمية ودعوية واسعة، وبيت المال المنظم.",
+                    muslims: "تتناول الكتب الإسلامية هذا العصر معتبرة إسهام الفاطميين في نشر علوم الإدارة والاقتصاد رغم الجدل المذهبي بينهم وبين باقي الفرق.",
+                    orientalists: "يدرس المستشرقون الفاطميين من زاويةطهظ التاريخ التجاري في البحر المتوسط وسياساتهم البحرية والمالية، مع اهتمام بالمصادر الأرشيفية في القاهرة الفاطمية."
+                },
+                {
+                    title: "العصر الصفوي والتغيرات المذهبية",
+                    desc: "العصر الصفوي مثّل نقطة تحول كبيرة في إيران وشمال شرق العالم الإسلامي حيث تم تبني التشيع الإثني عشري ديناً رسمياً مع آثار جيوسياسية ودينية بعيدة المدى.",
+                    capital: "أصفهان ثم طهران لاحقاً",
+                    leaders: "أقرت شاه إسماعيل الأول، شاه عباس الكبير",
+                    monuments: "مساجد وأعمال فنون إيرانية مزخرفة، وتطوير بنية المدن والقصور، ونهوض الأدب الفارسي.",
+                    muslims: "ينظر مؤرخو المسلمين إلى الصفويين كقوة أعادت تشكيل البنية المذهبية في إيران، مع تأثيراتها الثقافية العميقة.",
+                    orientalists: "يهتم الباحثون الغربيون بدراسة تحول الهوية الإيرانية ودور الصفويين في الصدام مع الإمبراطوريات المجاورة وتأثير ذلك على الجغرافيا السياسية للمنطقة."
+                },
+                {
+                    title: "عصر النهضة والإصلاح الإسلامي الحديث",
+                    desc: "بدأ منذ القرن 18-19 مع تفاعل المسلمين مع الحداثة والغرب، وظهرت حركات إصلاحية علمية واجتماعية وسياسية هدفت لمواجهة تحديات الاستعمار وإعادة البناء.",
+                    capital: "مختلف المراكز: القاهرة، إسطنبول، مكة والجزائر",
+                    leaders: "محمد علي باشا، جمال الدين الأفغاني، محمد عبده، عبدالحميد الثاني (بما في بعض إصلاحاته)",
+                    monuments: "مؤسسات التعليم الحديث، المدارس الحربية، إصلاحات إدارية ومدنية، طباعة الصحف والكتب بنطاق واسع.",
+                    muslims: "يحلل المؤرخون المسلمون جهود التجديد هذه باعتبارها رد فعل عقلاني للوقوف في وجه الاستعمار ومحاولة استرداد القوة العلمية والسياسية.",
+                    orientalists: "يرى الباحثون أن حركات الإصلاح ساهمت في تأسيس دول ومؤسسات حديثة وعملت على نقل معارف الإدارة الغربية ضمن إطار محلي."
+                },
+                {
+                    title: "العصر الحديث: الاحتلال، المقاومة والاستقلال",
+                    desc: "يتناول هذا العصر فترة تداخل القوى الاستعمارية في العالم الإسلامي، حركات المقاومة الوطنية، وصولاً إلى الاستقلال وبناء الدول الحديثة في القرن العشرين.",
+                    capital: "عواصم متعددة: القاهرة، الرباط، بغداد، دمشق، الرياض",
+                    leaders: "قادة وطنيون محليون وحركات تحريرية متعددة عبر البلاد الإسلامية",
+                    monuments: "بروز مؤسسات الدولة الحديثة، شبكات النقل والسكك الحديدية، مبان حكومية ومعاهد علوم.",
+                    muslims: "يركز المؤرخون المسلمون على الصراع بين الإرث الإسلامي الحديث ومحاولات بناء مؤسسات مدنية مستقلة ذات سيادة.",
+                    orientalists: "ينظر المستشرقون وعلماء السياسة إلى هذا العصر كمرحلة انتقالية أساسية لإعادة ترتيب الشرق الأوسط وشمال أفريقيا وبلوغ الدولة القومية الحديثة."
+                }
+        
 
         window.submitReply = async function(id) {
             const input = document.getElementById(`reply-input-${id}`);
@@ -202,7 +285,14 @@
                 <button onclick="switchTab('articles')" id="btn-articles" class="px-5 py-2 rounded-full bg-emerald-800 text-emerald-100 hover:bg-emerald-700 font-bold transition-all hover:scale-105 text-xs sm:text-sm">المقالات والبحوث</button>
                 <button onclick="switchTab('quiz')" id="btn-quiz" class="px-5 py-2 rounded-full bg-emerald-800 text-emerald-100 hover:bg-emerald-700 font-bold transition-all hover:scale-105 text-xs sm:text-sm">مسابقة الأسئلة</button>
                 <button onclick="switchTab('history')" id="btn-history" class="px-5 py-2 rounded-full bg-emerald-800 text-emerald-100 hover:bg-emerald-700 font-bold transition-all hover:scale-105 text-xs sm:text-sm">التاريخ الإسلامي</button>
+                <button onclick="switchTab('world-news')" id="btn-world-news" class="px-5 py-2 rounded-full bg-emerald-800 text-emerald-100 hover:bg-emerald-700 font-bold transition-all hover:scale-105 text-xs sm:text-sm">آخر الأخبار في العالم</button>
                 <button onclick="toggleDevPanel()" class="px-5 py-2 rounded-full bg-emerald-700 text-emerald-100 font-bold shadow transition-all hover:bg-emerald-600 hover:scale-105 border border-gold-500/30 text-xs sm:text-sm">لوحة المطور</button>
+                <button id="theme-toggle-btn" onclick="toggleThemeMode()" title="تبديل الثيم (ضوء/داكن/تلقائي)" class="px-4 py-2 rounded-full bg-emerald-700 text-emerald-100 font-bold shadow transition-all hover:bg-emerald-600 hover:scale-105 border border-gold-500/30 text-xs sm:text-sm">🌙 ثيم</button>
+                <button id="accent-cycle-btn" onclick="cycleAccent()" title="اضغط لتغيير اللون الأساسي للموقع (الأذهب، البرتقالي، الأزرق، وغيرها)" class="px-3 py-2 rounded-full font-bold shadow-lg transition-all hover:scale-110 border-2 text-xs sm:text-sm flex items-center gap-1.5 relative group" style="background: var(--accent); color: #0f172a; border-color: var(--accent);">
+                    <span class="inline-block w-3 h-3 rounded-full bg-current shadow-md animate-pulse"></span>
+                    <span>🎨 لكنة</span>
+                    <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 hidden group-hover:block bg-slate-900 text-white text-xs p-2 rounded-lg whitespace-nowrap z-50">اضغط لتغيير اللون</div>
+                </button>
             </nav>
         </div>
     </header>
@@ -314,13 +404,13 @@
             <h2 class="text-2xl font-bold text-emerald-900 mb-2">مسابقة مِداد الذِّكر الثقافية</h2>
             <p class="text-slate-600 max-w-xl mx-auto text-sm mb-4">أكثر من 100 سؤال وجواب لاختبار معلوماتك في القرآن الكريم والتاريخ الإسلامي العريق.</p>
             <div class="flex justify-center gap-4 mt-2">
-                <button onclick="startQuiz('quran')" class="px-6 py-2.5 rounded-xl bg-emerald-900 text-gold-500 font-bold hover:bg-emerald-800 shadow transition-all text-xs sm:text-sm">أسئلة القرآن الكريم</button>
-                <button onclick="startQuiz('history')" class="px-6 py-2.5 rounded-xl bg-gold-500 text-emerald-950 font-bold hover:bg-gold-600 shadow transition-all text-xs sm:text-sm">أسئلة التاريخ الإسلامي</button>
+                <button onclick="startQuiz('quran')" class="quiz-mode-btn px-6 py-2.5 rounded-xl bg-emerald-900 text-gold-500 font-bold hover:bg-emerald-800 shadow transition-all text-xs sm:text-sm">أسئلة القرآن الكريم</button>
+                <button onclick="startQuiz('history')" class="quiz-mode-btn px-6 py-2.5 rounded-xl bg-gold-500 text-emerald-950 font-bold hover:bg-gold-600 shadow transition-all text-xs sm:text-sm">أسئلة التاريخ الإسلامي</button>
             </div>
         </div>
 
         <div id="quiz-game-box" class="max-w-2xl mx-auto bg-white rounded-2xl border border-emerald-100 shadow-xl overflow-hidden hidden">
-            <div class="bg-emerald-900 p-4 text-white flex justify-between items-center border-b border-gold-500">
+            <div class="quiz-header p-4 text-white flex justify-between items-center border-b border-gold-500">
                 <h3 id="quiz-type-title" class="font-bold text-gold-500">اسم القسم</h3>
                 <span id="quiz-progress" class="text-xs bg-emerald-800 px-3 py-1 rounded-full text-emerald-200">سؤال 0 / 0</span>
             </div>
@@ -409,6 +499,26 @@
         </div>
     </main>
 
+    <!-- قسم آخر الأخبار في العالم -->
+    <main id="world-news-section" class="container mx-auto px-4 py-8 hidden world-news-panel">
+        <div class="rounded-3xl p-6 shadow-2xl border border-white/10">
+            <div class="text-right mb-6">
+                <h2 class="text-3xl font-bold text-white mb-2">آخر الأخبار في العالم</h2>
+                <p class="text-slate-200/80 text-sm">أخبار عربية عالمية مباشرة ومتجددة في السياسة، الاقتصاد، التكنولوجيا، الصحة، والرياضة.</p>
+            </div>
+            <div class="flex flex-col lg:flex-row gap-4 items-stretch mb-6">
+                <button onclick="loadWorldNews(true)" class="w-full lg:w-auto py-3 px-6 bg-amber-400 text-slate-900 font-bold rounded-2xl hover:bg-amber-300 transition-colors shadow-lg">تحديث الآن</button>
+                <div class="flex-1 bg-white/10 border border-white/10 rounded-2xl p-4 text-right text-slate-100">
+                    <p class="text-sm">المصدر: مصادر عربية موثوقة عبر RSS. الأخبار تتجدد تلقائياً كل دقيقة، ويمكنك التحديث اليدوي الآن.</p>
+                </div>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/10 mb-6 world-news-ticker">
+                <div id="world-news-ticker" class="px-4 py-4 text-white text-sm leading-relaxed min-h-[72px] relative">جاري تحميل العناوين...</div>
+            </div>
+            <div id="world-news-list" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+        </div>
+    </main>
+
     <footer class="bg-emerald-950 text-emerald-200 py-8 mt-16 border-t-2 border-gold-500 text-center text-sm">
         <div class="container mx-auto px-4">
             <p class="font-quran text-lg text-gold-500 mb-2">مِداد الذِّكر</p>
@@ -425,6 +535,7 @@
     window.allFirebaseArticles = [];
     window.currentEraIndex = 0;
     let historyLoaded = false;
+    let worldNewsLoaded = false;
     let currentQuestionsList = [];
     let currentQuestionIdx = 0;
     let userScore = 0;
@@ -537,9 +648,139 @@
             { q: "في عهد أي سلطان عثماني بلغت الدولة أقصى اتساع لها في أوروبا？", o: ["سليمان القانوني", "سليم الأول", "با يزيد الثاني", "مراد الرابع"], a: 0 },
             { q: "ما هي الدولة الإسلامية التي سقطت على يد المغول عام 1258م？", o: ["الدولة العباسية", "الدولة الخوارزمية", "الدولة السلجوقية", "الدولة الفاطمية"], a: 0 },
             { q: "من هو القائد الذي أسس دولة المرابطين？", o: ["عبد الله بن ياسين / يوسف بن تاشفين", "موسى بن نصير", "طارق بن زياد", "عبد الرحمن الناصر"], a: 0 },
-            { q: "ما هي المعركة التاريخية الكبرى التي انتصر فيها الموحدون على الإسبان عام 1195م？", o: ["معركة الأرك", "معركة العقاب", "معركة الزلاقة", "معركة بلاط الشهداء"], a: 0 }
+            { q: "ما هي المعركة التاريخية الكبرى التي انتصر فيها الموحدون على الإسبان عام 1195م？", o: ["معركة الأرك", "معركة العقاب", "معركة الزلاقة", "معركة بلاط الشهداء"], a: 0 },
+            { q: "ما هي أول مدينة فتحها المسلمون في بلاد الشام؟", o: ["دمشق", "حلب", "بصرى", "أنطاكية"], a: 0 },
+            { q: "ما هو اسم المعركة التي كانت آخر حملة عسكرية للنبي ﷺ؟", o: ["معركة تبوك", "معركة أحد", "غزوة الخندق", "فتح مكة"], a: 0 },
+            { q: "كم كان عدد الخلفاء الراشدين؟", o: ["3", "4", "5", "6"], a: 1 },
+            { q: "ما هي أول إمارة إسلامية في المغرب؟", o: ["إمارة الأدارسة", "إمارة المرابطين", "إمارة الموحدين", "إمارة الزناتة"], a: 0 },
+            { q: "من هو مؤسس الدولة الطولونية في مصر؟", o: ["أحمد بن طولون", "المعتصم بالله", "عبد الملك بن مروان", "صلاح الدين الأيوبي"], a: 0 },
+            { q: "ما اسم المعركة التي قادها خالد بن الوليد ضد الروم في الشام؟", o: ["معركة اليرموك", "معركة ذات الصواري", "معركة القادسية", "معركة حطين"], a: 0 },
+            { q: "من كتب \"البداية والنهاية\"؟", o: ["ابن كثير", "ابن خلدون", "الطبري", "الفارابي"], a: 2 },
+            { q: "أين وصل الفتح الإسلامي في غرب أوروبا؟", o: ["فرنسا", "إسبانيا", "البرتغال", "إيطاليا"], a: 0 },
+            { q: "ما هي معركة الردة الشهيرة؟", o: ["معركة اليمامة", "معركة اليرموك", "معركة أحد", "معركة حطين"], a: 0 },
+            { q: "من هو الخليفة الذي بدأ بناء بغداد؟", o: ["أبو العباس السفاح", "أبو جعفر المنصور", "هارون الرشيد", "المأمون"], a: 1 },
+            { q: "ما اسم أول ميناء إسلامي كبير في البحر المتوسط؟", o: ["طرطوشة", "الإسكندرية", "طرابلس", "صور"], a: 0 },
+            { q: "من هو القائد الذي فتح بلاد السند؟", o: ["محمد بن القاسم الثقفي", "قتيبة بن مسلم", "موسى بن نصير", "طارق بن زياد"], a: 0 },
+            { q: "ما هي مدينة دار الحكمة؟", o: ["دمشق", "القاهرة", "بغداد", "الكرخ"], a: 2 },
+            { q: "من استشهد في معركة صفين؟", o: ["عمر بن الخطاب", "عثمان بن عفان", "علي بن أبي طالب", "الحسن بن علي"], a: 2 },
+            { q: "من أسس الدولة الأموية في الأندلس؟", o: ["عبد الرحمن الداخل", "عبد الرحمن الناصر", "الحكم المستنصر", "هشام الرضا"], a: 0 },
+            { q: "أي خليفة بنى الجامع الأموي في دمشق؟", o: ["صالح بن عبد الملك", "الوليد بن عبد الملك", "سليمان بن عبد الملك", "عبد الملك بن مروان"], a: 1 },
+            { q: "من فتح القسطنطينية؟", o: ["محمد الفاتح", "سليمان القانوني", "سليم الأول", "عثمان الأول"], a: 0 },
+            { q: "ما لقب عمر بن عبد العزيز؟", o: ["الخليفة العادل", "الخليفة الراشد", "الفاروق", "القاهر"], a: 0 },
+            { q: "من حرر القدس من الصليبيين؟", o: ["صلاح الدين الأيوبي", "بيبرس", "قطز", "نجم الدين أيوب"], a: 0 },
+            { q: "ما آخر معقل للمسلمين في الأندلس؟", o: ["قرطبة", "إشبيلية", "غرناطة", "طليطلة"], a: 2 },
+            { q: "ما هو أول ميناء مسلم في المحيط الأطلسي؟", o: ["طنجة", "صويرة", "الرباط", "الداخلة"], a: 0 },
+            { q: "من أسس الدولة العثمانية؟", o: ["عثمان الأول", "محمد الفاتح", "سليمان القانوني", "بايزيد الأول"], a: 0 },
+            { q: "من بنى القبة الصخرية في القدس؟", o: ["صلاح الدين الأيوبي", "المأمون", "عبد الملك بن مروان", "الناصر صلاح الدين"], a: 2 },
+            { q: "في أي سنة أسس معاوية ولاية الشام؟", o: ["35 هـ", "37 هـ", "41 هـ", "45 هـ"], a: 2 },
+            { q: "من أنشأ دار البارود في القاهرة؟", o: ["الظاهر بيبرس", "المنصور قلاوون", "الناصر محمد", "الأشرف خليل"], a: 0 },
+            { q: "من حكم الأندلس بعد سقوط الأمويين؟", o: ["المرابطون", "الموحدون", "الأدارسة", "البنو غاني"], a: 0 },
+            { q: "من انتصر في معركة الزلاقة؟", o: ["يوسف بن تاشفين", "المهدي بن تومرت", "عبد المؤمن", "الحاجب المنصور"], a: 0 },
+            { q: "ما لقب الخليفة المسمى \"المستنصر بالله\"؟", o: ["الخليفة العباسي", "الخليفة الفاطمي", "الخليفة العثماني", "الخليفة الأموي"], a: 0 },
+            { q: "ما عاصمة الدولة الفاطمية قبل مصر؟", o: ["القرامطة", "الفسطاط", "المهدية", "القيروان"], a: 2 },
+            { q: "من كتب عن التاريخ في العصر العباسي؟", o: ["الطبري", "ابن سينا", "الخوارزمي", "الفارابي"], a: 0 },
+            { q: "من دعم بيت الحكمة؟", o: ["المأمون", "المعتصم", "المعتز", "المهتدي"], a: 0 },
+            { q: "من أسس الدولة الأيوبية في الشام؟", o: ["صلاح الدين الأيوبي", "نجم الدين أيوب", "الظاهر بيبرس", "عماد الدين زنكي"], a: 0 },
+            { q: "من قاد فتح فلسطين للمماليك؟", o: ["قلاوون", "بيبرس", "قطز", "سيف الدين"], a: 2 },
+            { q: "ما أهم مدينة الأندلس \"جوهرة الغرب\"؟", o: ["قرطبة", "غرناطة", "إشبيلية", "بلنسية"], a: 0 },
+            { q: "من حارب الروم في ذات الصواري؟", o: ["وليد بن عبد الملك", "عبد الملك بن مروان", "المأمون", "سليمان بن عبد الملك"], a: 1 },
+            { q: "من بنى سامراء؟", o: ["العباسيون", "الأمويون", "المملوكيون", "العثمانيون"], a: 0 },
+            { q: "في أي معركة انتصر المسلمون عام 717م؟", o: ["ذات الصواري", "القادسية", "اليرموك", "بلاط الشهداء"], a: 0 },
+            { q: "من هو \"سيف الله المسلول\"؟", o: ["خالد بن الوليد", "طارق بن زياد", "عمرو بن العاص", "سعد بن أبي وقاص"], a: 0 },
+            { q: "من فتح بلاد الشام؟", o: ["أبو بكر الصديق", "عمر بن الخطاب", "عثمان بن عفان", "علي بن أبي طالب"], a: 1 },
+            { q: "من عين أبو موسى الأشعري حاكماً على الكوفة؟", o: ["أبو بكر الصديق", "عمر بن الخطاب", "عثمان بن عفان", "علي بن أبي طالب"], a: 1 },
+            { q: "ما آخر معركة بين المسلمين والروم؟", o: ["ذات الصواري", "اليرموك", "بلاط الشهداء", "الرها"], a: 0 },
+            { q: "من بنى الفسطاط؟", o: ["عمر بن الخطاب", "عثمان بن عفان", "علي بن أبي طالب", "معاوية بن أبي سفيان"], a: 3 },
+            { q: "من قاد الردة؟", o: ["أبو بكر الصديق", "عمر بن الخطاب", "عثمان بن عفان", "علي بن أبي طالب"], a: 0 },
+            { q: "من حكى مظالم البصرة؟", o: ["عمر بن عبد العزيز", "عبد الملك بن مروان", "هشام بن عبد الملك", "المستنصر بالله"], a: 0 },
+            { q: "من فتح صقلية؟", o: ["عمر بن العاص", "طارق بن زياد", "يوسف بن تاشفين", "خالد بن الوليد"], a: 0 },
+            { q: "ما الدولة التي أسسها عبد الرحمن الداخل؟", o: ["الأموية", "العباسية", "الفاطمية", "العثمانية"], a: 0 },
+            { q: "ما الدولة الإسلامية في المغرب القرن 11؟", o: ["المرابطون", "الموحدون", "الأدارسة", "البنو غاني"], a: 0 }
         ]
     };
+
+    const quizThemes = {
+        quran: [
+            {
+                card: '#EFF6FF',
+                border: '#2563EB',
+                header: '#1D4ED8',
+                headerText: '#EFF6FF',
+                accent: '#60A5FA',
+                buttonBg: '#1E40AF',
+                buttonText: '#EFF6FF',
+                optionBg: '#FFFFFF',
+                optionText: '#1F2937',
+                optionBorder: '#93C5FD',
+                optionHover: '#DBEAFE',
+                progress: '#2563EB'
+            },
+            {
+                card: '#F8FAFC',
+                border: '#0F766E',
+                header: '#0F766E',
+                headerText: '#ECFEFF',
+                accent: '#34D399',
+                buttonBg: '#115E59',
+                buttonText: '#ECFEFF',
+                optionBg: '#F0FDFA',
+                optionText: '#064E3B',
+                optionBorder: '#6EE7B7',
+                optionHover: '#D1FAE5',
+                progress: '#34D399'
+            }
+        ],
+        history: [
+            {
+                card: '#FFFBEB',
+                border: '#92400E',
+                header: '#92400E',
+                headerText: '#FFFBEB',
+                accent: '#F59E0B',
+                buttonBg: '#B45309',
+                buttonText: '#FFFBEB',
+                optionBg: '#FFFBEB',
+                optionText: '#78350F',
+                optionBorder: '#FCD34D',
+                optionHover: '#FEF3C7',
+                progress: '#F59E0B'
+            },
+            {
+                card: '#ECFDF5',
+                border: '#166534',
+                header: '#166534',
+                headerText: '#ECFDF5',
+                accent: '#34D399',
+                buttonBg: '#14532D',
+                buttonText: '#ECFDF5',
+                optionBg: '#F0FDF4',
+                optionText: '#064E3B',
+                optionBorder: '#6EE7B7',
+                optionHover: '#D1FAE5',
+                progress: '#34D399'
+            }
+        ]
+    };
+
+    function applyQuizTheme(type) {
+        const themeSet = quizThemes[type] || quizThemes.quran;
+        const chosen = themeSet[Math.floor(Math.random() * themeSet.length)];
+        const section = document.getElementById('quiz-section');
+        section.classList.add('quiz-theme');
+        section.style.setProperty('--quiz-card', chosen.card);
+        section.style.setProperty('--quiz-border', chosen.border);
+        section.style.setProperty('--quiz-header', chosen.header);
+        section.style.setProperty('--quiz-header-text', chosen.headerText);
+        section.style.setProperty('--quiz-accent', chosen.accent);
+        section.style.setProperty('--quiz-button-bg', chosen.buttonBg);
+        section.style.setProperty('--quiz-button-text', chosen.buttonText);
+        section.style.setProperty('--quiz-option-bg', chosen.optionBg);
+        section.style.setProperty('--quiz-option-text', chosen.optionText);
+        section.style.setProperty('--quiz-option-border', chosen.optionBorder);
+        section.style.setProperty('--quiz-option-hover', chosen.optionHover);
+        section.style.setProperty('--quiz-progress', chosen.progress);
+        document.getElementById('quiz-game-box').style.boxShadow = '0 30px 60px rgba(0, 0, 0, 0.12)';
+    }
 
     const erasDatabase = [
         {
@@ -570,6 +811,24 @@
             orientalists: "يهيم المستشرقون الغربيون إعجاباً بهذا العصر، ويعتبرونه العصر الذي أنقذ العلوم اليونانية من الفناء وضخ فيها الحياة عبر العقلانية الإسلامية، ويحلل مؤرخون مثل 'هاملتون غيب' آليات الحراك الفكري والترجمي وتأثيره المباشر على النهضة الأوروبية اللاحقة."
         },
         {
+            title: "الدولة الطولونية العريقة",
+            desc: "أسس أحمد بن طولون هذه الدولة عام 254 هـ (868 م) وحكمت مصر والشام والحجاز لمدة تقارب 40 سنة. كانت أول دولة إسلامية مستقلة تماماً عن الخلافة العباسية، وشهدت نهضة عمرانية وعسكرية ملحوظة حيث بنى أحمد بن طولون جامعه الشهير وقام ببناء أسطول بحري قوي لحماية المجال البحري المتوسطي.",
+            capital: "الفسطاط والقاهرة (مصر)",
+            leaders: "أحمد بن طولون (المؤسس)، خماروية بن أحمد، شيبان بن أحمد، كافور بن محمد",
+            monuments: "جامع أحمد بن طولون بالقاهرة، تحصينات مصر البحرية، نظام الدواوين المتطور، والقصور الملكية.",
+            muslims: "يعتبر المؤرخون المسلمون الطولونيين من المحافظين على استقلالية مصر الإسلامية والقائمين على حماية الثغور الإسلامية من الفتنة البيزنطية، مع تقديرهم للإنجازات العمرانية والإدارية التي حققها أحمد بن طولون رغم قصر فترة دولتهم.",
+            orientalists: "يدرس المستشرقون الدولة الطولونية كمثال على الحركات الانفصالية المبكرة عن السلطة المركزية في الخلافة العباسية، ويركزون على نظام الحكم المركزي الفعال والسيطرة البحرية القوية التي مكنتهم من السيادة الاقتصادية والعسكرية."
+        },
+        {
+            title: "الدولة الإخشيدية الشاهقة",
+            desc: "أسس محمد بن تغج الإخشيدي هذه الدولة عام 323 هـ (935 م) بعد انهيار الدولة الطولونية، وحكمت مصر والشام لمدة تقارب 35 سنة. اشتهرت بقوتها العسكرية وقدرتها على الصمود أمام الهجمات الفاطمية من الغرب والقرمطية من الشرق. كانت الدولة الإخشيدية حاضنة للحضارة والتجارة البحرية وحامية للحرمين الشريفين.",
+            capital: "الفسطاط والقاهرة (مصر)",
+            leaders: "محمد بن تغج الإخشيدي (المؤسس)، أحمد بن محمد، علي بن محمد، الحسن بن علي",
+            monuments: "القصور والحصون المحصنة بمصر والشام، الأسطول البحري المتقدم، دور الصناعة والتجارة، وتحصينات الحدود ضد الغزوات.",
+            muslims: "يُقدر المؤرخون المسلمون الإخشيديين لدورهم في حماية الخلافة العباسية من التحديات الفاطمية والقرمطية، وللحفاظ على استقرار مصر الاقتصادي وأمان طرق الحج والتجارة، معتبرين فترتهم فترة استقرار نسبي رغم تعقيدات السياق الجيوسياسي.",
+            orientalists: "يدرس الباحثون الغربيون الدولة الإخشيدية كحالة استثنائية من القوة والصمود في فترة من الفوضى والتنافس بين الدول الإسلامية، ويركزون على الاستراتيجية العسكرية الذكية وتسيير التجارة البحرية التي مكنتهم من المحافظة على نفوذهم في مواجهة الفاطميين."
+        },
+        {
             title: "عصر سلاطين المماليك",
             desc: "بدأ عام 648 هـ عقب انهيار الدولة الأيوبية. لعب المماليك دور درع حماية الأمة الإسلامية، فلولا صمودهم العسكري الأسطوري لبيدت الهوية الإسلامية من المشرق كلياً تحت وطأة الزحف المغولي والعدوان الصليبي المتزامن.",
             capital: "القاهرة (مصر)",
@@ -586,6 +845,60 @@
             monuments: "جامع السلطان أحمد (الجامع الأزرق)، مسجد السليمانية، قصر توبكابي، وتطوير عمارة المساجد ذات القباب الضخمة الهندسية.",
             muslims: "ينظر جل مؤرخي الإسلام المعاصرين للدولة العثمانية بتقدير عالٍ لحمايتها للثغور الإسلامية ووقف الزحف الاستعماري في أوروبا والدفاع عن الأماكن المقدسة، مع الإشارة إلى فترات الجمود والتركيز العسكري على حساب العلوم المدنية في أواخر عهدها.",
             orientalists: "تتعدد الرؤى الغربية بشدة؛ فمنهم من يراها قوة عسكرية توسعية قاسية هددت وسط أوروبا (المسألة الشرقية)، ومنهم باحثون منصفون ركزوا على دراسة الأرشيف العثماني الضخم مشيدين بالتسامح المذهبي والديني ونظام 'الملل' الذي كفل حماية الأقليات غير المسلمة بنزاهة."
+        },
+        {
+            title: "الدولة الفاطمية والحضارة المصرية",
+            desc: "أسس المهدي بن محمد بن عبد الله الدولة الفاطمية عام 297 هـ (909 م) واستمرت لمدة 260 سنة. امتدت سلطتها من المغرب إلى الشام ومصر، وشهدت ازدهاراً حضارياً وعمرانياً استثنائياً خاصة في مصر حيث أسسوا مدينة القاهرة التي أصبحت أعظم عواصم العالم الإسلامي.",
+            capital: "المهدية بتونس ثم القاهرة بمصر",
+            leaders: "المهدي، العزيز بالله، الحاكم بأمر الله، المستنصر بالله، الحافظ لدين الله",
+            monuments: "الجامع الأزهر، مسجد الحاكم بأمر الله، قصور القاهرة الفاطمية، والقاهرة المدينة الكاملة بعمارتها.",
+            muslims: "يقدر المؤرخون المسلمون الفاطميين لإسهاماتهم في العمارة الإسلامية والتراث الحضاري رغم الخلاف المذهبي، ويعتبرون مصر الفاطمية قلب الحضارة الإسلامية في عصرهم.",
+            orientalists: "يدرس الغربيون الفاطميين كحضارة تجارية قوية ركزوا على دراسة أنظمتهم الإدارية والنقدية والتجارة البحرية، مع إعجاب كبير بالإنجازات المعمارية والفنية التي خلفوها."
+        },
+        {
+            title: "الدولة السلجوقية والتوسع الإسلامي",
+            desc: "أسس طغرل بك بن ميكائيل الدولة السلجوقية عام 429 هـ (1038 م)، وأصبحت القوة الإسلامية الكبرى التي امتدت من آسيا الوسطى إلى الشام. قادت الحروب ضد البيزنطيين وحافظت على حماية الخلافة العباسية من التهديدات الخارجية.",
+            capital: "بغداد ثم إسفهان",
+            leaders: "طغرل بك، ألب أرسلان، ملكشاه، نظام الملك (الوزير)",
+            monuments: "المدارس النظامية، مسجد جوق جامع في أسفهان، التطور المعماري الإيراني الكبير.",
+            muslims: "يعتبر المؤرخون المسلمون السلاجقة حامين للخلافة العباسية والإسلام من التهديدات الخارجية، ويقدرون دورهم في نشر التعليم الإسلامي عبر المدارس النظامية.",
+            orientalists: "يدرس الباحثون الغربيون السلاجقة كقوة حربية فاعلة غيرت مسار الصراع بين الإسلام والبيزنطية، خاصة بعد معركة ملاذكرد التي فتحت آسيا الصغرى أمام العنصر التركماني."
+        },
+        {
+            title: "دولة المرابطين والموحدين بالغرب الإسلامي",
+            desc: "أسس عبدالله بن ياسين ويوسف بن تاشفين الحركة المرابطية عام 440 هـ (1049 م) التي نشرت الإسلام في المغرب والأندلس. ثم جاء المهدي بن تومرت فأسس حركة التوحيد عام 515 هـ (1121 م) التي حكمت المغرب والأندلس لعقود وكانت مركزاً حضارياً مهماً.",
+            capital: "مراكش (للمرابطين)، مراكش وفاس (للموحدين)",
+            leaders: "يوسف بن تاشفين، علي بن يوسف (المرابطين)، عبد المؤمن، يعقوب المنصور (الموحدين)",
+            monuments: "جامع القرويين بفاس، كتائب الحصون الدفاعية، القصور الملكية، المدارس والجامعات.",
+            muslims: "يمدح المؤرخون المسلمون دور المرابطين والموحدين في الدفاع عن الأندلس ونشر الإسلام، ويعتبرونهم حماة للتراث الإسلامي في الغرب.",
+            orientalists: "يدرس المستشرقون هذه الحركات كنماذج على الجهاد والحروب الدينية ضد الصليبيين، مع اهتمام بالثقافة الإسلامية والعلوم التي ازدهرت في الأندلس تحت حكمهم."
+        },
+        {
+            title: "الدولة الأيوبية والجهاد ضد الصليبيين",
+            desc: "أسس نجم الدين أيوب وابنه صلاح الدين الأيوبي دولة قوية في مصر والشام عام 564 هـ (1169 م). كانت الدولة الأيوبية قلب المقاومة الإسلامية ضد الحروب الصليبية وحققت انتصاراً عظيماً في معركة حطين بقيادة صلاح الدين عام 583 هـ (1187 م).",
+            capital: "القاهرة بمصر",
+            leaders: "نجم الدين أيوب، صلاح الدين الأيوبي، الملك العادل، الملك الكامل",
+            monuments: "قلعة صلاح الدين بالقاهرة، مسجد صلاح الدين، تحصينات الشام والمدن المحررة.",
+            muslims: "يعتبر صلاح الدين بطلاً قومياً وإسلامياً عظيماً لدى المؤرخين المسلمين، ويمجدون دوره في تحرير القدس والقضاء على الوجود الصليبي في بلاد الشام.",
+            orientalists: "يحترم الباحثون الغربيون صلاح الدين ويعترفون بعبقريته العسكرية والسياسية، ويعتبرون فترته فترة من التسامح النسبي حيث سمح لسكان القدس المسيحيين بالعيش بسلام."
+        },
+        {
+            title: "الدولة العثمانية الأخيرة والاحتكاك بأوروبا",
+            desc: "بعد فتح محمد الفاتح للقسطنطينية وسقوط الدول الإسلامية الوسيطة، بقيت الدولة العثمانية آخر حصن إسلامي كبير حتى بدايات القرن العشرين. شهدت فترات قوة وضعف لكنها ظلت محافظة على الحدود الإسلامية حتى تفكك الإمبراطورية بعد الحرب العالمية الأولى.",
+            capital: "إسطنبول",
+            leaders: "عبد الحميد الثاني، السلاطين الآخرون في العصر المتأخر",
+            monuments: "قصور إسطنبول، المؤسسات الإدارية الحديثة، المدارس والمستشفيات.",
+            muslims: "يدرس المؤرخون المسلمون آخر الفترة العثمانية كفترة تحديات وتجديد محاولات لمواجهة التأخر والاستعمار الأوروبي.",
+            orientalists: "ينظر الغربيون للعثمانيين الآخرين كقوة تاريخية في طريقها للزوال، وينقسمون بين من يراهم دفاعاً عن الإسلام وبين من يراهم عائقاً للتطور الأوروبي."
+        },
+        {
+            title: "الحضارات الإسلامية الأخرى: الأندلس والشام والمشرق",
+            desc: "عاشت حضارات إسلامية متعددة على طول التاريخ في مناطق مختلفة. من الأندلس الإسلامية التي استمرت 8 قرون، إلى دول الشام والعراق والحجاز، مروراً بالحضارات الإسلامية في آسيا الوسطى والهند. كل منها ساهمت في بناء الحضارة الإسلامية بطريقتها الفريدة.",
+            capital: "عواصم متعددة: قرطبة، دمشق، بغداد، سمرقند، دلهي",
+            leaders: "قادة ومشايخ ووزراء من شتى أنحاء العالم الإسلامي",
+            monuments: "الجوامع الكبرى، المدارس، المكتبات، القصور، الجسور والقنوات المائية.",
+            muslims: "يعتبر المؤرخون المسلمون هذه الحضارات كتعبير عن وحدة الحضارة الإسلامية رغم تعدد الدول والقبائل، ويؤكدون على الإسهامات المشتركة في العلوم والآداب والفنون.",
+            orientalists: "يدرس الباحثون الغربيون هذه الحضارات كنماذج على التنوع والتسامح الديني وازدهار العلوم والفنون في العالم الإسلامي، مع اعتراف بأثرها العميق على الحضارة الأوروبية."
         }
     ];
 
@@ -594,11 +907,13 @@
         document.getElementById('articles-section').classList.add('hidden');
         document.getElementById('quiz-section').classList.add('hidden');
         document.getElementById('history-section').classList.add('hidden');
+        document.getElementById('world-news-section').classList.add('hidden');
 
         document.getElementById(`btn-quran`).className = "px-5 py-2 rounded-full bg-emerald-800 text-emerald-100 hover:bg-emerald-700 font-bold transition-all text-xs sm:text-sm";
         document.getElementById(`btn-articles`).className = "px-5 py-2 rounded-full bg-emerald-800 text-emerald-100 hover:bg-emerald-700 font-bold transition-all text-xs sm:text-sm";
         document.getElementById(`btn-quiz`).className = "px-5 py-2 rounded-full bg-emerald-800 text-emerald-100 hover:bg-emerald-700 font-bold transition-all text-xs sm:text-sm";
         document.getElementById(`btn-history`).className = "px-5 py-2 rounded-full bg-emerald-800 text-emerald-100 hover:bg-emerald-700 font-bold transition-all text-xs sm:text-sm";
+        document.getElementById(`btn-world-news`).className = "px-5 py-2 rounded-full bg-emerald-800 text-emerald-100 hover:bg-emerald-700 font-bold transition-all text-xs sm:text-sm";
 
         if(tabId === 'quran') {
             document.getElementById('quran-section').classList.remove('hidden');
@@ -617,7 +932,110 @@
                 initHistorySection();
                 historyLoaded = true;
             }
+            } else if(tabId === 'world-news') {
+            document.getElementById('world-news-section').classList.remove('hidden');
+            document.getElementById('btn-world-news').className = "px-5 py-2 rounded-full bg-gold-500 text-emerald-950 font-bold shadow transition-all text-xs sm:text-sm";
+            initWorldNews();
         }
+    }
+
+    async function initWorldNews() {
+        if (worldNewsLoaded) return;
+        worldNewsLoaded = true;
+        await loadWorldNews();
+        setInterval(loadWorldNews, 60000);
+    }
+
+    async function loadWorldNews(forceRefresh = false) {
+        const list = document.getElementById('world-news-list');
+        const ticker = document.getElementById('world-news-ticker');
+        list.innerHTML = '<p class="text-slate-500 text-sm">جاري تحميل الأخبار العالمية...</p>';
+        ticker.textContent = 'جاري تحديث العناوين...';
+
+        const sources = [
+            { name: 'الجزيرة', url: 'https://www.aljazeera.net/aljazeera.rss' },
+            { name: 'العربية', url: 'https://www.alarabiya.net/.mrss/ar/section.xml?section=%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1' },
+            { name: 'سكاي نيوز عربية', url: 'https://www.skynewsarabia.com/web/feed/rss/home' },
+            { name: 'BBC عربي', url: 'http://feeds.bbci.co.uk/arabic/rss.xml' }
+        ];
+
+        const articles = [];
+        for (const source of sources) {
+            try {
+                const response = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(source.url)}`);
+                if (!response.ok) continue;
+                const xmlText = await response.text();
+                const parser = new DOMParser();
+                const xml = parser.parseFromString(xmlText, 'application/xml');
+                const items = xml.querySelectorAll('item');
+                items.forEach((item, index) => {
+                    if (index >= 3 || articles.length >= 12) return;
+                    const title = item.querySelector('title')?.textContent?.trim();
+                    const link = item.querySelector('link')?.textContent?.trim() || item.querySelector('link')?.getAttribute('href');
+                    const pubDate = item.querySelector('pubDate')?.textContent?.trim();
+                    const category = item.querySelector('category')?.textContent?.trim() || source.name;
+                    if (title && link) {
+                        articles.push({ title, link, pubDate, category, source: source.name });
+                    }
+                });
+            } catch (error) {
+                console.warn('فشل تحميل مصدر الأخبار:', source.name, error);
+            }
+        }
+
+        if (!articles.length) {
+            articles.push(
+                { title: 'ارتفاع أسعار النفط يؤثر على الاقتصاد العالمي', link: '#', pubDate: 'الآن', category: 'اقتصاد', source: 'تحديث افتراضي' },
+                { title: 'تقدم في تكنولوجيا الذكاء الاصطناعي يفتح آفاق جديدة', link: '#', pubDate: 'قبل قليل', category: 'تكنولوجيا', source: 'تحديث افتراضي' },
+                { title: 'اكتشاف طبي جديد في علاج الأمراض المزمنة', link: '#', pubDate: 'قبل قليل', category: 'صحة', source: 'تحديث افتراضي' },
+                { title: 'منافسات رياضية دولية تجذب تحضيرات قوية', link: '#', pubDate: 'الآن', category: 'رياضة', source: 'تحديث افتراضي' },
+                { title: 'تطورات جديدة في السياسة الدولية تؤثر على الأسواق', link: '#', pubDate: 'بعد قليل', category: 'سياسة', source: 'تحديث افتراضي' }
+            );
+        }
+
+        const visibleArticles = articles.slice(0, 8);
+        list.innerHTML = visibleArticles.map(article => `
+            <a href="${article.link}" target="_blank" rel="noopener noreferrer" class="block p-5 bg-white/95 text-slate-900 rounded-3xl border border-emerald-200/40 shadow-lg hover:shadow-2xl transition-all duration-300 news-card">
+                <div class="flex justify-between items-center gap-3 mb-3">
+                    <span class="text-[11px] font-semibold world-news-meta">${article.source}</span>
+                    <span class="text-[11px] font-bold uppercase tracking-wide world-news-badge px-3 py-1 rounded-full">${article.category}</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-950 leading-tight">${article.title}</h3>
+                <p class="text-[11px] text-slate-500 mt-3">${article.pubDate || 'منذ قليل'}</p>
+            </a>
+        `).join('');
+
+        const headlines = articles.map(item => `${item.category} · ${item.title}`);
+        window.worldNewsHeadlines = headlines;
+        window.worldNewsTickerIndex = -1;
+        updateNewsTicker();
+        applyWorldNewsTheme();
+        if (!window.worldNewsTickerInterval) {
+            window.worldNewsTickerInterval = setInterval(updateNewsTicker, 9000);
+        }
+    }
+
+    function updateNewsTicker() {
+        const ticker = document.getElementById('world-news-ticker');
+        const headlines = window.worldNewsHeadlines || [];
+        if (!headlines.length) {
+            ticker.innerHTML = '<div class="ticker-content">لا توجد عناوين حالياً، جاري المحاولة...</div>';
+            return;
+        }
+        window.worldNewsTickerIndex = (window.worldNewsTickerIndex + 1) % headlines.length;
+        ticker.innerHTML = `<div class="ticker-content">${headlines[window.worldNewsTickerIndex]}</div>`;
+    }
+
+    function applyWorldNewsTheme() {
+        const section = document.getElementById('world-news-section');
+        const palettes = [
+            ['#021b24', '#064e3b', '#0f766e'],
+            ['#0b1220', '#0f4c3a', '#166534'],
+            ['#041f35', '#064e3b', '#0f766e'],
+            ['#111827', '#0e7490', '#22c55e']
+        ];
+        const theme = palettes[Math.floor(Math.random() * palettes.length)];
+        section.style.backgroundImage = `linear-gradient(135deg, ${theme[0]} 0%, ${theme[1]} 45%, ${theme[2]} 100%)`;
     }
 
     async function fetchSurahs() {
@@ -782,6 +1200,7 @@
         currentQuestionIdx = 0;
         userScore = 0;
 
+        applyQuizTheme(type);
         document.getElementById('quiz-type-title').innerText = type === 'quran' ? "🥇 مسابقة القرآن الكريم" : "🏛️ مسابقة التاريخ الإسلامي";
         document.getElementById('quiz-score').innerText = userScore;
         document.getElementById('quiz-game-box').classList.remove('hidden');
@@ -802,7 +1221,7 @@
 
         currentQ.o.forEach((option, idx) => {
             const btn = document.createElement('button');
-            btn.className = "w-full p-4 text-right rounded-xl border border-slate-200 text-slate-700 font-medium text-sm hover:bg-slate-50 transition-all flex items-center justify-between";
+            btn.className = "quiz-option-btn w-full p-4 text-right rounded-xl border border-slate-200 text-slate-700 font-medium text-sm hover:bg-slate-50 transition-all flex items-center justify-between";
             btn.innerHTML = `<span>${option}</span> <span class="h-5 w-5 rounded-full border border-slate-300"></span>`;
             btn.onclick = () => handleAnswer(idx, btn);
             wrapper.appendChild(btn);
@@ -940,7 +1359,73 @@
         });
     }
 
+    // ---- ثيم ديناميكي: وضع (فاتح / داكن / تلقائي) + ألوان لكِنَة قابلة للتبديل
+    function applySavedTheme() {
+        const mode = localStorage.getItem('site_theme_mode') || 'auto';
+        const accent = localStorage.getItem('site_accent') || getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+        const colors = ['#D4AF37','#F59E0B','#60A5FA','#34D399','#F472B6','#A78BFA','#FB7185','#14634D'];
+        const colorNames = ['ذهبي', 'برتقالي', 'أزرق', 'أخضر', 'وردي', 'بنفسجي', 'أحمر', 'أخضر داكن'];
+        
+        if(mode === 'dark') document.documentElement.classList.add('theme-dark');
+        else if(mode === 'light') document.documentElement.classList.remove('theme-dark');
+        else {
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if(prefersDark) document.documentElement.classList.add('theme-dark'); else document.documentElement.classList.remove('theme-dark');
+        }
+        if(accent) document.documentElement.style.setProperty('--accent', accent);
+        
+        const themeBtn = document.getElementById('theme-toggle-btn');
+        if(themeBtn) themeBtn.innerText = mode === 'dark' ? '🌙 داكن' : mode === 'light' ? '☀️ فاتح' : '🔄 تلقائي';
+        
+        // تحديث زر اللكنة ليعكس اللون الحالي
+        const accentBtn = document.getElementById('accent-cycle-btn');
+        if(accentBtn) {
+            accentBtn.style.setProperty('background', accent);
+            accentBtn.style.setProperty('border-color', accent);
+            accentBtn.style.setProperty('color', '#0f172a');
+            const colorIdx = colors.indexOf(accent);
+            const colorName = colorIdx >= 0 ? colorNames[colorIdx] : 'مخصص';
+            accentBtn.title = `الآن: ${colorName} | اضغط لتغيير اللون الأساسي`;
+        }
+    }
+
+    function toggleThemeMode() {
+        const modes = ['light','dark','auto'];
+        const cur = localStorage.getItem('site_theme_mode') || 'auto';
+        const idx = (modes.indexOf(cur) + 1) % modes.length;
+        localStorage.setItem('site_theme_mode', modes[idx]);
+        applySavedTheme();
+    }
+
+    function cycleAccent() {
+        const colors = ['#D4AF37','#F59E0B','#60A5FA','#34D399','#F472B6','#A78BFA','#FB7185','#14634D'];
+        const colorNames = ['ذهبي', 'برتقالي', 'أزرق', 'أخضر', 'وردي', 'بنفسجي', 'أحمر', 'أخضر داكن'];
+        const cur = (localStorage.getItem('site_accent') || getComputedStyle(document.documentElement).getPropertyValue('--accent').trim());
+        let i = colors.indexOf(cur);
+        i = (i + 1) % colors.length;
+        localStorage.setItem('site_accent', colors[i]);
+        applySavedTheme();
+        
+        // تحديث الزر ليعكس اللون الجديد
+        const btn = document.getElementById('accent-cycle-btn');
+        if(btn) {
+            btn.style.setProperty('background', colors[i]);
+            btn.style.setProperty('border-color', colors[i]);
+            btn.style.setProperty('color', colors[i] === '#60A5FA' || colors[i] === '#34D399' ? '#0f172a' : '#0f172a');
+            btn.title = `الآن: ${colorNames[i]} | اضغط لتغيير اللون الأساسي`;
+        }
+    }
+
+    // استمع لتغير تفضيل نظام اللون عند اختيار الوضع التلقائي
+    if(window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+            const mode = localStorage.getItem('site_theme_mode') || 'auto';
+            if(mode === 'auto') applySavedTheme();
+        });
+    }
+
     window.onload = function() {
+        applySavedTheme();
         fetchSurahs();
     }
 </script>
